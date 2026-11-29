@@ -4,11 +4,15 @@ import { supabase } from "@/integrations/supabase/client";
 // push messages actually came from our server), safe to ship in client code.
 const VAPID_PUBLIC_KEY = "BJ0UhuNp18XNO7Oxhhpf5t4OQaSU54ILIupBvfRfrxjeD0-CNEkhcth4_DLKpPZg1PqyxQAjLHqyAuUFVsqR6SU";
 
-function urlBase64ToUint8Array(base64String: string): Uint8Array {
+function urlBase64ToArrayBuffer(base64String: string): ArrayBuffer {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
   const rawData = atob(base64);
-  return Uint8Array.from([...rawData].map((c) => c.charCodeAt(0)));
+  const bytes = new Uint8Array(rawData.length);
+  for (let index = 0; index < rawData.length; index += 1) {
+    bytes[index] = rawData.charCodeAt(index);
+  }
+  return bytes.buffer;
 }
 
 export function isPushSupported() {
@@ -34,17 +38,23 @@ export async function subscribeToPush(userId: string) {
   if (!sub) {
     sub = await reg.pushManager.subscribe({
       userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+      applicationServerKey: urlBase64ToArrayBuffer(VAPID_PUBLIC_KEY),
     });
   }
 
   const json = sub.toJSON();
+  const endpoint = json.endpoint;
+  const keys = json.keys;
+  if (!endpoint || !keys?.p256dh || !keys.auth) {
+    throw new Error("Push subscription is missing required keys");
+  }
+
   const { error } = await supabase.from("push_subscriptions").upsert(
     {
       user_id: userId,
-      endpoint: json.endpoint!,
-      p256dh: json.keys!.p256dh,
-      auth_key: json.keys!.auth,
+      endpoint,
+      p256dh: keys.p256dh,
+      auth_key: keys.auth,
     },
     { onConflict: "endpoint" }
   );

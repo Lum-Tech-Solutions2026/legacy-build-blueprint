@@ -22,6 +22,13 @@ interface Project {
   category: string;
   sort_order: number;
 }
+type ProjectUpdate =
+  | { title: string }
+  | { location: string | null }
+  | { description: string | null }
+  | { services_completed: string | null }
+  | { completion_year: number | null }
+  | { category: string };
 interface Media {
   id: string;
   project_id: string;
@@ -100,9 +107,9 @@ const AdminPortfolio = () => {
     setSaving(false);
   };
 
-  const updateField = async (project: Project, field: keyof Project, value: string | number | null) => {
-    setProjects((prev) => prev.map((p) => (p.id === project.id ? { ...p, [field]: value } : p)));
-    await supabase.from("portfolio_projects").update({ [field]: value }).eq("id", project.id);
+  const updateField = async (project: Project, update: ProjectUpdate) => {
+    setProjects((prev) => prev.map((p) => (p.id === project.id ? { ...p, ...update } : p)));
+    await supabase.from("portfolio_projects").update(update).eq("id", project.id);
   };
 
   const removeProject = async (project: Project) => {
@@ -240,11 +247,11 @@ const AdminPortfolio = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
                         <Label>Title</Label>
-                        <Input defaultValue={project.title} onBlur={(e) => updateField(project, "title", e.target.value)} />
+                        <Input defaultValue={project.title} onBlur={(e) => updateField(project, { title: e.target.value })} />
                       </div>
                       <div>
                         <Label>Location</Label>
-                        <Input defaultValue={project.location ?? ""} onBlur={(e) => updateField(project, "location", e.target.value || null)} />
+                        <Input defaultValue={project.location ?? ""} onBlur={(e) => updateField(project, { location: e.target.value || null })} />
                       </div>
                       <div>
                         <Label>Category</Label>
@@ -260,17 +267,17 @@ const AdminPortfolio = () => {
                         <Input
                           type="number"
                           defaultValue={project.completion_year ?? ""}
-                          onBlur={(e) => updateField(project, "completion_year", e.target.value ? Number(e.target.value) : null)}
+                          onBlur={(e) => updateField(project, { completion_year: e.target.value ? Number(e.target.value) : null })}
                         />
                       </div>
                     </div>
                     <div>
                       <Label>Description</Label>
-                      <Textarea defaultValue={project.description ?? ""} rows={3} onBlur={(e) => updateField(project, "description", e.target.value || null)} />
+                      <Textarea defaultValue={project.description ?? ""} rows={3} onBlur={(e) => updateField(project, { description: e.target.value || null })} />
                     </div>
                     <div>
                       <Label>Services Completed (comma-separated)</Label>
-                      <Textarea defaultValue={project.services_completed ?? ""} rows={2} onBlur={(e) => updateField(project, "services_completed", e.target.value || null)} />
+                      <Textarea defaultValue={project.services_completed ?? ""} rows={2} onBlur={(e) => updateField(project, { services_completed: e.target.value || null })} />
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

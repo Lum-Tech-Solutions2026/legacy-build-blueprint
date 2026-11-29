@@ -1,0 +1,1 @@
+ALTER TABLE public.construction_payments ADD COLUMN notes text;

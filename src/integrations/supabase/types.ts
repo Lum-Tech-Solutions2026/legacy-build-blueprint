@@ -157,6 +157,7 @@ export type Database = {
           amount: number
           created_at: string
           id: string
+          notes: string | null
           paid_at: string
           project_id: string | null
           type: string
@@ -165,6 +166,7 @@ export type Database = {
           amount?: number
           created_at?: string
           id?: string
+          notes?: string | null
           paid_at?: string
           project_id?: string | null
           type?: string
@@ -173,6 +175,7 @@ export type Database = {
           amount?: number
           created_at?: string
           id?: string
+          notes?: string | null
           paid_at?: string
           project_id?: string | null
           type?: string

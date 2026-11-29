@@ -20,7 +20,7 @@ interface Project {
   client_id: string;
   title: string;
   description: string | null;
-  status: "quoted" | "in_progress" | "completed" | "on_hold" | "cancelled";
+  status: string;
   budget: number;
   start_date: string | null;
   end_date: string | null;

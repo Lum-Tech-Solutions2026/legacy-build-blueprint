@@ -21,7 +21,7 @@ interface Lead {
   project_type: string | null;
   message: string | null;
   source: string;
-  status: "new" | "contacted" | "quoted" | "won" | "lost";
+  status: string;
   estimated_value: number | null;
   notes: string | null;
   client_id: string | null;
