@@ -25,6 +25,13 @@ interface Media {
   phase: "before" | "progress" | "finished";
 }
 
+interface LegacyFile {
+  name: string;
+  id: string;
+  project: Project;
+  media: Media;
+}
+
 const CATEGORIES = ["All", "Residential", "Commercial", "Renovations", "Other"];
 const PHASE_LABELS: Record<Media["phase"], string> = { before: "Before", progress: "Progress", finished: "Finished" };
 
@@ -43,8 +50,53 @@ const Portfolio = () => {
         supabase.from("portfolio_projects").select("id, title, location, description, services_completed, completion_year, category").order("sort_order").order("created_at", { ascending: false }),
         supabase.from("portfolio_media").select("id, project_id, media_url, media_type, phase").order("sort_order"),
       ]);
-      const projectList = projRes.data ?? [];
-      const mediaList = (mediaRes.data ?? []) as Media[];
+      let projectList = projRes.data ?? [];
+      let mediaList = (mediaRes.data ?? []) as Media[];
+
+      // Older uploads exist in storage but have no portfolio rows. Keep them
+      // visible with deliberately conservative filename-based labels until an
+      // administrator creates proper project records in the portfolio tool.
+      if (projectList.length === 0 && mediaList.length === 0) {
+        const { data: storedFiles } = await supabase.storage.from("media").list("", {
+          limit: 100,
+          sortBy: { column: "name", order: "asc" },
+        });
+        const legacyFiles = (storedFiles ?? []).filter((file) => {
+          const name = file.name.toLowerCase();
+          return /\.(jpe?g|png|webp|gif|mp4|webm|mov)$/i.test(name) && !name.includes("logo");
+        });
+
+        const legacy = legacyFiles.map((file, index): LegacyFile => {
+          const title = file.name
+            .replace(/\.[^.]+$/, "")
+            .replace(/[-_]+/g, " ")
+            .replace(/\b\w/g, (letter) => letter.toUpperCase());
+          const id = `legacy-${index}-${file.name}`;
+          return {
+            name: file.name,
+            id,
+            project: {
+              id,
+              title,
+              location: null,
+              description: "Previously uploaded Lum Tech project image. Project details can be added from the portfolio manager.",
+              services_completed: null,
+              completion_year: null,
+              category: "Other",
+            },
+            media: {
+              id: `${id}-media`,
+              project_id: id,
+              media_url: file.name,
+              media_type: /\.(mp4|webm|mov)$/i.test(file.name) ? "video" : "image",
+              phase: "finished",
+            },
+          };
+        });
+        projectList = legacy.map((item) => item.project);
+        mediaList = legacy.map((item) => item.media);
+      }
+
       setProjects(projectList);
       setMedia(mediaList);
       const entries = await Promise.all(mediaList.map(async (m) => [m.id, await getMediaUrl(m.media_url)] as const));

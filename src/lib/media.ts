@@ -5,9 +5,15 @@ const MAX_DIMENSION = 1920;
 const JPEG_QUALITY = 0.82;
 
 /**
- * Returns a public URL for an uploaded media file.
+ * Returns a browser-loadable URL for an uploaded media file.
+ *
+ * The live project's legacy storage objects are readable through Supabase's
+ * authenticated object endpoint, but the project's public bucket route is
+ * currently missing its bucket metadata and returns NoSuchBucket. Downloading
+ * through the client keeps the publishable key in the request header and
+ * avoids exposing it in an image URL.
  */
-export function getMediaUrl(path: string | null | undefined): string {
+export async function getMediaUrl(path: string | null | undefined): Promise<string> {
   if (!path) return "";
 
   // Legacy records already containing a full URL
@@ -15,11 +21,14 @@ export function getMediaUrl(path: string | null | undefined): string {
     return path;
   }
 
-  const { data } = supabase.storage
-    .from(BUCKET)
-    .getPublicUrl(path);
+  const { data, error } = await supabase.storage.from(BUCKET).download(path);
 
-  return data.publicUrl;
+  if (error || !data) {
+    console.warn(`Unable to load media file "${path}"`, error);
+    return "";
+  }
+
+  return URL.createObjectURL(data);
 }
 
 /**
