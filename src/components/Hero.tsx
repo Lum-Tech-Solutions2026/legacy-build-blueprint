@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Phone, Mail, ArrowRight } from "lucide-react";
+import { Phone, Mail, ArrowRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-construction.jpg";
 import QuoteForm from "@/components/QuoteForm";
@@ -21,15 +21,20 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
           {/* Left: messaging */}
           <div className="lg:col-span-3 text-center lg:text-left">
+            <p className="text-sm md:text-base font-poppins font-semibold tracking-[0.16em] text-construction-gold-text mb-5 [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
+              RESIDENTIAL CONSTRUCTION <span className="mx-2 text-white/70">|</span> PROJECT MANAGEMENT <span className="mx-2 text-white/70">|</span> BUILDING PLANS &amp; BOQs
+            </p>
             <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-8 leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
-              Building Better Spaces.{" "}
-              <span className="text-construction-gold-text">Growing Better Futures.</span>
+              Building Better Starts With{" "}
+              <span className="text-construction-gold-text">Better Planning.</span>
             </h1>
 
             <p className="text-xl md:text-2xl font-open-sans mb-8 text-white max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_2px_10px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.9)]">
-              At Lum Tech, we turn ambitious ideas into lasting homes, workplaces, and opportunities.
-              From new builds and renovations to maintenance, our growing KwaZulu-Natal team delivers
-              quality work with integrity — from quote to handover.
+              From architectural drawings and Bills of Quantities to construction and project management,
+              Lum Tech Building Solutions provides structured building solutions that bring clarity,
+              cost control, and accountability to every project. Serving Pietermaritzburg and the
+              KwaZulu-Natal Midlands, we help homeowners plan confidently, manage effectively, and build
+              with greater certainty.
             </p>
 
             <div className="flex flex-col md:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
@@ -39,7 +44,7 @@ const Hero = () => {
                 className="bg-gradient-accent hover:opacity-90 text-accent-foreground font-poppins font-bold text-lg px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-gold-glow group w-full md:w-auto"
               >
                 <Link to="/contact">
-                  Request a Free Quote
+                  Request a Project Consultation
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
@@ -49,7 +54,10 @@ const Hero = () => {
                 variant="outline"
                 className="bg-white/10 hover:bg-white/20 border-white/60 text-white font-poppins font-semibold text-lg px-8 py-4 rounded-lg backdrop-blur-sm w-full md:w-auto"
               >
-                <Link to="/portfolio">View Our Projects</Link>
+                <a href="https://wa.me/27634127228" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center">
+                  <MessageCircle className="mr-2 h-5 w-5" />
+                  Discuss Your Project on WhatsApp
+                </a>
               </Button>
             </div>
 
@@ -59,14 +67,14 @@ const Hero = () => {
                 className="flex items-center space-x-3 bg-accent hover:bg-accent/90 text-white px-6 py-3 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg"
               >
                 <Phone className="h-5 w-5" />
-                <span className="font-poppins font-semibold">Call Us Today: +27 63 412 7228</span>
+                <span className="font-poppins font-semibold">Call Us: +27 63 412 7228</span>
               </a>
               <a
                 href="mailto:projects@lumtechsolutions.co.za"
                 className="flex items-center space-x-3 bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-lg transition-all duration-300 backdrop-blur-sm"
               >
                 <Mail className="h-5 w-5" />
-                <span className="font-poppins font-medium">projects@lumtechsolutions.co.za</span>
+                <span className="font-poppins font-medium">Email Our Team</span>
               </a>
             </div>
 
@@ -74,7 +82,7 @@ const Hero = () => {
             <div className="mt-12 flex flex-col md:flex-row items-center justify-center lg:justify-start space-y-4 md:space-y-0 md:space-x-8 text-gray-100 [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-accent rounded-full"></div>
-                <span className="font-open-sans">Over 10 Years of Experience</span>
+                <span className="font-open-sans">10+ Years of Experience</span>
               </div>
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-accent rounded-full"></div>
@@ -82,7 +90,7 @@ const Hero = () => {
               </div>
               <div className="flex items-center space-x-2">
                 <div className="w-3 h-3 bg-accent rounded-full"></div>
-                <span className="font-open-sans">Professional & Reliable Service</span>
+                <span className="font-open-sans">Planning &amp; Cost Control</span>
               </div>
             </div>
           </div>

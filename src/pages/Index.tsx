@@ -14,8 +14,8 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEO
-        title="Lum Tech Building Solutions - Professional Construction Services in KZN"
-        description="Over 10 years of experience in residential & commercial construction. NHBRC registered builders in Pietermaritzburg, KZN. Quality guaranteed."
+        title="Construction Planning & Building Services in Pietermaritzburg"
+        description="Lum Tech provides residential construction, building plans, BOQs, project management, and turnkey building solutions across Pietermaritzburg and the KwaZulu-Natal Midlands."
         path="/"
       />
       <Header />
