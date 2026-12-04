@@ -4,30 +4,25 @@ const BUCKET = "media";
 const MAX_DIMENSION = 1920;
 const JPEG_QUALITY = 0.82;
 
-/**
- * Returns a browser-loadable URL for an uploaded media file.
- *
- * The live project's legacy storage objects are readable through Supabase's
- * authenticated object endpoint, but the project's public bucket route is
- * currently missing its bucket metadata and returns NoSuchBucket. Downloading
- * through the client keeps the publishable key in the request header and
- * avoids exposing it in an image URL.
- */
+/** Returns a browser-loadable URL for an uploaded media file. */
 export async function getMediaUrl(path: string | null | undefined): Promise<string> {
   if (!path) return "";
 
   // Legacy records already containing a full URL
-  if (path.startsWith("http")) {
-    return path;
-  }
+  if (path.startsWith("http")) return path;
 
+  // Public bucket -> cacheable CDN URL, no per-image download needed.
+  return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+/**
+ * Fallback used by <img onError>: fetch the file through the authenticated
+ * endpoint and return a blob URL (works even if the public route fails).
+ */
+export async function getMediaBlobUrl(path: string | null | undefined): Promise<string> {
+  if (!path || path.startsWith("http")) return path ?? "";
   const { data, error } = await supabase.storage.from(BUCKET).download(path);
-
-  if (error || !data) {
-    console.warn(`Unable to load media file "${path}"`, error);
-    return "";
-  }
-
+  if (error || !data) return "";
   return URL.createObjectURL(data);
 }
 

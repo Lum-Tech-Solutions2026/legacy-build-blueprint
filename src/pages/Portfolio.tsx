@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
-import { getMediaUrl } from "@/lib/media";
+import { getMediaUrl, getMediaBlobUrl } from "@/lib/media";
 import { Loader2, Play, X, MapPin, Calendar, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -106,6 +106,13 @@ const Portfolio = () => {
     load();
   }, []);
 
+  // If a public URL fails to load, retry through the authenticated download.
+  const recover = async (m: Media) => {
+    if (urls[m.id]?.startsWith("blob:")) return;
+    const blob = await getMediaBlobUrl(m.media_url);
+    if (blob) setUrls((prev) => ({ ...prev, [m.id]: blob }));
+  };
+
   const mediaForProject = (projectId: string) => media.filter((m) => m.project_id === projectId);
   const coverFor = (projectId: string) => {
     const items = mediaForProject(projectId);
@@ -165,7 +172,7 @@ const Portfolio = () => {
                     <button
                       key={project.id}
                       onClick={() => setSelected(project)}
-                      className="group relative aspect-square rounded-lg overflow-hidden bg-construction-light text-left"
+                      className="group relative aspect-[4/3] rounded-lg overflow-hidden bg-construction-light text-left"
                     >
                       {cover?.media_type === "video" ? (
                         <>
@@ -175,7 +182,10 @@ const Portfolio = () => {
                           </div>
                         </>
                       ) : cover ? (
-                        <img src={urls[cover.id]} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                        <>
+                          <img src={urls[cover.id]} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-60" />
+                          <img src={urls[cover.id]} alt={`${project.title} - completed project`} loading="lazy" decoding="async" onError={() => recover(cover)} className="relative w-full h-full object-contain group-hover:scale-105 transition-transform" />
+                        </>
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">No photo yet</div>
                       )}
@@ -249,17 +259,17 @@ const Portfolio = () => {
                 return (
                   <div key={phase}>
                     <h3 className="font-poppins font-semibold text-primary mb-2">{PHASE_LABELS[phase]}</h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div className="columns-2 sm:columns-3 gap-3">
                       {items.map((m) => (
                         <button
                           key={m.id}
                           onClick={() => setLightboxUrl({ url: urls[m.id], type: m.media_type })}
-                          className="aspect-square rounded-lg overflow-hidden bg-construction-light"
+                          className="mb-3 block w-full break-inside-avoid rounded-lg overflow-hidden bg-construction-light"
                         >
                           {m.media_type === "video" ? (
-                            <video src={urls[m.id]} className="w-full h-full object-cover" muted />
+                            <video src={urls[m.id]} className="w-full h-auto" muted />
                           ) : (
-                            <img src={urls[m.id]} className="w-full h-full object-cover hover:scale-105 transition-transform" />
+                            <img src={urls[m.id]} alt={`${selected.title} - ${PHASE_LABELS[phase].toLowerCase()} photo`} loading="lazy" decoding="async" onError={() => recover(m)} className="w-full h-auto block hover:opacity-90 transition-opacity" />
                           )}
                         </button>
                       ))}
@@ -285,7 +295,7 @@ const Portfolio = () => {
             {lightboxUrl.type === "video" ? (
               <video src={lightboxUrl.url} controls autoPlay className="w-full max-h-[85vh] rounded-lg" />
             ) : (
-              <img src={lightboxUrl.url} className="w-full max-h-[85vh] object-contain rounded-lg" />
+              <img src={lightboxUrl.url} alt="Project photo, full size" className="w-full max-h-[85vh] object-contain rounded-lg" />
             )}
           </div>
         </div>
