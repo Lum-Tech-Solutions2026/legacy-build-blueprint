@@ -14,6 +14,8 @@ const PROJECT_TYPES = [
   "New Home Construction",
   "Home Renovation",
   "Commercial Construction",
+  "Turnkey Project Solutions",
+  "Architectural Drawings & Bills of Quantities (BOQ)",
   "Roofing & Waterproofing",
   "Tiling & Painting",
   "Other",

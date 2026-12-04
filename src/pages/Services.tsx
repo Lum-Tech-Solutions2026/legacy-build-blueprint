@@ -155,8 +155,8 @@ const Services = () => {
   return (
     <div className="min-h-screen">
       <SEO
-        title="Our Services"
-        description="Residential and commercial construction services including custom builds, renovations, and project management in Pietermaritzburg, KZN."
+        title="Construction Services in Pietermaritzburg & KZN"
+        description="Lum Tech provides residential and commercial construction, turnkey project solutions, renovations, architectural drawings, BOQs, and project management across Pietermaritzburg and KwaZulu-Natal."
         path="/services"
       />
       <Header />
