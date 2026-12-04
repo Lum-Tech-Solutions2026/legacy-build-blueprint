@@ -9,11 +9,11 @@ const Hero = () => {
     <section className="relative min-h-[640px] lg:min-h-screen flex items-center overflow-hidden py-20 lg:py-0">
       {/* Background Image */}
       <div
-        className="absolute inset-0 bg-cover bg-[65%_35%] lg:bg-center bg-no-repeat"
+        className="absolute inset-0 bg-construction-primary bg-[length:100%_auto] bg-top bg-no-repeat lg:bg-cover lg:bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-construction-primary/97 via-construction-primary/95 to-construction-primary/92"></div>
-        <div className="absolute inset-0 bg-construction-primary/45"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-construction-primary/80 via-construction-primary/78 to-construction-primary/92 lg:bg-gradient-to-r lg:from-construction-primary/97 lg:via-construction-primary/95 lg:to-construction-primary/92"></div>
+        <div className="absolute inset-0 bg-construction-primary/20 lg:bg-construction-primary/45"></div>
       </div>
 
       {/* Content */}
