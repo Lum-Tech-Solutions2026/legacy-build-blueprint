@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Home, Building, Hammer, Shield, Palette, Ruler, ArrowRight, ClipboardList } from "lucide-react";
+import { Home, Building, Hammer, Shield, Palette, Ruler, ArrowRight, ClipboardList, Briefcase, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
@@ -115,6 +115,40 @@ const Services = () => {
         "Permit and compliance management"
       ],
       process: "We assign a dedicated project manager who oversees every phase of your build, coordinating trades, tracking budgets against plan, and keeping you updated with regular progress reports so there are no surprises."
+    },
+    {
+      icon: <Briefcase className="h-16 w-16 text-accent" />,
+      slug: "turnkey-project-solutions",
+      title: "Turnkey Project Solutions",
+      description: "A complete, coordinated solution for clients who want one accountable team from the first conversation through to final handover. We connect planning, procurement, construction, quality control, and completion into one clear delivery process.",
+      features: [
+        "Initial consultation and project briefing",
+        "Scope definition and construction planning",
+        "Design and professional-team coordination",
+        "Material procurement and supplier coordination",
+        "Construction, supervision, and quality control",
+        "Programme, budget, and progress management",
+        "Practical completion and snag-list close-out",
+        "Handover documentation and client orientation"
+      ],
+      process: "We begin by confirming your requirements, budget, priorities, and project scope. From there, we coordinate the required planning and professionals, manage the build and supply chain, communicate progress clearly, and guide the project through inspections, completion, and handover."
+    },
+    {
+      icon: <FileText className="h-16 w-16 text-accent" />,
+      slug: "architectural-drawings-boq",
+      title: "Architectural Drawings & Bills of Quantities (BOQ)",
+      description: "Clear project documentation that helps you understand what will be built, how it will be measured, and what it is likely to cost. We assist with practical design documentation and detailed quantities for informed decisions, accurate quoting, and better cost control.",
+      features: [
+        "Client brief, site information, and requirements review",
+        "Concept layouts and space-planning support",
+        "Floor plans, elevations, sections, and detail coordination",
+        "Building work descriptions and scope documentation",
+        "Measured quantities for materials and labour",
+        "Bills of Quantities prepared for transparent pricing",
+        "Tender and contractor comparison support",
+        "Coordination with registered professionals where required"
+      ],
+      process: "We first document your brief and confirm the available site and project information. The drawing and scope package is then developed for review, quantities are measured against the agreed documentation, and the BOQ is refined to support comparable quotations and responsible project budgeting. Statutory submissions and professional sign-off are coordinated with the appropriate registered professionals where applicable."
     }
   ];
 

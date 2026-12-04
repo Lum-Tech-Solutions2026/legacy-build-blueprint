@@ -1,4 +1,4 @@
-import { Home, Building2, Expand, Palette, Wrench, ClipboardList, ArrowRight } from "lucide-react";
+import { Home, Building2, Expand, Palette, Wrench, ClipboardList, ArrowRight, Briefcase, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
@@ -33,6 +33,16 @@ const Services = () => {
       slug: "project-management",
       icon: <ClipboardList className="h-10 w-10 text-accent" />,
       title: "Project Management",
+    },
+    {
+      slug: "turnkey-project-solutions",
+      icon: <Briefcase className="h-10 w-10 text-accent" />,
+      title: "Turnkey Project Solutions",
+    },
+    {
+      slug: "architectural-drawings-boq",
+      icon: <FileText className="h-10 w-10 text-accent" />,
+      title: "Architectural Drawings & BOQs",
     },
   ];
 
