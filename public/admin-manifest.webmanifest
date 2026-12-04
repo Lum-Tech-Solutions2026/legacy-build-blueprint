@@ -1,0 +1,15 @@
+{
+  "name": "Lum Tech Admin",
+  "short_name": "Lum Tech Admin",
+  "description": "Lum Tech Building Solutions - Admin Dashboard",
+  "theme_color": "#0A1624",
+  "background_color": "#0A1624",
+  "display": "standalone",
+  "start_url": "/admin",
+  "scope": "/",
+  "icons": [
+    { "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/pwa-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

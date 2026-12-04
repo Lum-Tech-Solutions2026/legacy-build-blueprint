@@ -7,11 +7,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
+import { useAdminManifest } from "@/hooks/useAdminManifest";
+import InstallAdminApp from "@/components/InstallAdminApp";
 import logo from "@/assets/lumtech-logo.png";
 
 // Admin-only sign-in. There is intentionally no public sign-up here —
 // admin accounts are created directly in Supabase (see ADMIN_SETUP.md).
 const Auth = () => {
+  useAdminManifest();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -68,6 +71,8 @@ const Auth = () => {
         <p className="text-center text-xs text-gray-400 mt-6 font-open-sans">
           Don't have access? Contact the site administrator.
         </p>
+
+        <InstallAdminApp />
       </div>
     </div>
   );

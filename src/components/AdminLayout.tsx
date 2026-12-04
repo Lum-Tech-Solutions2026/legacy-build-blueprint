@@ -14,6 +14,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { useAdminManifest } from "@/hooks/useAdminManifest";
 import logo from "@/assets/lumtech-logo-dark.png";
 import NotificationToggle from "@/components/NotificationToggle";
 
@@ -29,6 +30,7 @@ const navItems = [
 ];
 
 const AdminLayout = ({ children, title }: { children: ReactNode; title: string }) => {
+  useAdminManifest();
   const { signOut, user } = useAuth();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
