@@ -21,10 +21,10 @@ const FeaturedService = () => {
     <section className="relative py-24 overflow-hidden">
       {/* Background Image */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-construction-primary bg-[length:100%_auto] bg-top bg-no-repeat lg:bg-cover lg:bg-center"
         style={{ backgroundImage: `url(${renovationImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-construction-primary/95 via-construction-primary/90 to-construction-primary/70"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-construction-primary/78 via-construction-primary/82 to-construction-primary/94 lg:bg-gradient-to-r lg:from-construction-primary/95 lg:via-construction-primary/90 lg:to-construction-primary/70"></div>
       </div>
 
       {/* Content */}
