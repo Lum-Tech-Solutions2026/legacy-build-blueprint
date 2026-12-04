@@ -22,14 +22,14 @@ const Hero = () => {
           {/* Left: messaging */}
           <div className="lg:col-span-3 text-center lg:text-left">
             <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-8 leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
-              Building South Africa with{" "}
-              <span className="text-construction-gold-text">Quality, Integrity</span> and Professional Excellence
+              Building Better Spaces.{" "}
+              <span className="text-construction-gold-text">Growing Better Futures.</span>
             </h1>
 
             <p className="text-xl md:text-2xl font-open-sans mb-8 text-white max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_2px_10px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.9)]">
-              New homes, commercial builds, renovations, extensions, and maintenance — delivered
-              across KwaZulu-Natal for 10+ years. NHBRC and CIDB registered, built to SANS 10400
-              standards, managed transparently from quote to handover.
+              At Lum Tech, we turn ambitious ideas into lasting homes, workplaces, and opportunities.
+              From new builds and renovations to maintenance, our growing KwaZulu-Natal team delivers
+              quality work with integrity — from quote to handover.
             </p>
 
             <div className="flex flex-col md:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
