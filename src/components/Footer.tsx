@@ -8,6 +8,16 @@ import nhbrcLogoPng from "@/assets/nhbrc-logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const footerServices = [
+    { label: "Residential Construction", slug: "residential-construction" },
+    { label: "Commercial Construction", slug: "commercial-construction" },
+    { label: "Home Renovations & Extensions", slug: "home-renovations-extensions" },
+    { label: "Roofing & Waterproofing", slug: "roofing-waterproofing" },
+    { label: "Tiling & Painting", slug: "tiling-painting" },
+    { label: "Project Management", slug: "project-management" },
+    { label: "Turnkey Project Solutions", slug: "turnkey-project-solutions" },
+    { label: "Architectural Drawings & BOQs", slug: "architectural-drawings-boq" },
+  ];
 
   return (
     <footer className="bg-primary text-primary-foreground">
@@ -70,9 +80,11 @@ const Footer = () => {
           <div className="space-y-4">
             <h4 className="text-lg font-poppins font-semibold text-accent">Our Services</h4>
             <ul className="space-y-2 text-gray-300 font-open-sans">
-              {["Residential Construction", "Commercial Construction", "Home Renovations", "Roofing & Waterproofing", "Tiling & Painting", "Custom Design"].map((s) => (
-                <li key={s}>
-                  <Link to="/services" className="hover:text-accent transition-colors">{s}</Link>
+              {footerServices.map((service) => (
+                <li key={service.slug}>
+                  <Link to={`/services#${service.slug}`} className="hover:text-accent transition-colors">
+                    {service.label}
+                  </Link>
                 </li>
               ))}
             </ul>
