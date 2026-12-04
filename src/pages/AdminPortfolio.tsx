@@ -255,7 +255,7 @@ const AdminPortfolio = () => {
                       </div>
                       <div>
                         <Label>Category</Label>
-                        <Select value={project.category} onValueChange={(v) => updateField(project, "category", v)}>
+                        <Select value={project.category} onValueChange={(v) => updateField(project, { category: v })}>
                           <SelectTrigger><SelectValue /></SelectTrigger>
                           <SelectContent>
                             {CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
