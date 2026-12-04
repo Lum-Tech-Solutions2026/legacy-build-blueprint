@@ -12,6 +12,7 @@ const Credentials = () => {
       png: nhbrcLogoPng,
       alt: "NHBRC Registered",
       label: "NHBRC Registered",
+      description: "Residential construction compliance",
     },
     {
       type: "logo" as const,
@@ -19,16 +20,19 @@ const Credentials = () => {
       png: cidbLogoPng,
       alt: "CIDB Registered",
       label: "CIDB Registered",
+      description: "Professional construction standards",
     },
     {
       type: "icon" as const,
       icon: <ShieldCheck className="h-8 w-8 text-accent" />,
       label: "100% Black-Owned South African Business",
+      description: "Proudly South African",
     },
     {
       type: "icon" as const,
       icon: <BadgeCheck className="h-8 w-8 text-accent" />,
       label: "Level 1 B-BBEE Contributor",
+      description: "Empowering local delivery",
     },
   ];
 
@@ -37,7 +41,7 @@ const Credentials = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
           <h2 className="text-2xl md:text-3xl font-poppins font-bold text-primary">
-            Trusted. Registered. Committed to Excellence.
+            Planning. Compliance. Construction Confidence.
           </h2>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 max-w-4xl mx-auto">
@@ -58,9 +62,14 @@ const Credentials = () => {
               ) : (
                 badge.icon
               )}
-              <span className="font-poppins font-semibold text-primary text-sm md:text-base">
-                {badge.label}
-              </span>
+                <div>
+                  <span className="block font-poppins font-semibold text-primary text-sm md:text-base">
+                    {badge.label}
+                  </span>
+                  <span className="block font-open-sans text-gray-600 text-xs md:text-sm">
+                    {badge.description}
+                  </span>
+                </div>
             </div>
           ))}
         </div>
