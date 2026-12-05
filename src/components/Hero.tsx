@@ -21,15 +21,15 @@ const Hero = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
           {/* Left: messaging */}
           <div className="lg:col-span-3 text-center lg:text-left">
-            <p className="text-sm md:text-base font-poppins font-semibold tracking-[0.16em] text-construction-gold-text mb-5 [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
+            <p className="text-[0.7rem] sm:text-sm md:text-base font-poppins font-semibold tracking-[0.08em] sm:tracking-[0.12em] md:tracking-[0.16em] leading-relaxed text-construction-gold-text mb-5 [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
               RESIDENTIAL CONSTRUCTION <span className="mx-2 text-white/70">|</span> PROJECT MANAGEMENT <span className="mx-2 text-white/70">|</span> BUILDING PLANS &amp; BOQs
             </p>
-            <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-8 leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-bold mb-8 leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
               Building Better Starts With{" "}
               <span className="text-construction-gold-text">Better Planning.</span>
             </h1>
 
-            <p className="text-xl md:text-2xl font-open-sans mb-8 text-white max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_2px_10px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.9)]">
+            <p className="text-lg sm:text-xl md:text-2xl font-open-sans mb-8 text-white max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_2px_10px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.9)]">
               From architectural drawings and Bills of Quantities to construction and project management,
               Lum Tech Building Solutions provides structured building solutions that bring clarity,
               cost control, and accountability to every project. Serving Pietermaritzburg and the
