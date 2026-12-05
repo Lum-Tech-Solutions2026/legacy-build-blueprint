@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MessageCircle, ClipboardList, X } from "lucide-react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
@@ -7,15 +7,76 @@ import QuoteForm from "@/components/QuoteForm";
 
 const WHATSAPP_NUMBER = "27634127228";
 const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hi Lum Tech Building Solutions, I'd like a quote for a project."
+  "Hi Lum Tech Building Solutions, I'd like to discuss my building project and request a quote."
 );
+const WHATSAPP_BANNER_DISMISSED = "lumtech-whatsapp-banner-dismissed";
 
 const FloatingActions = () => {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [whatsappBannerOpen, setWhatsappBannerOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(WHATSAPP_BANNER_DISMISSED) !== "true") {
+        const timer = window.setTimeout(() => setWhatsappBannerOpen(true), 3500);
+        return () => window.clearTimeout(timer);
+      }
+    } catch {
+      // If browser storage is unavailable, still show the contact prompt.
+      const timer = window.setTimeout(() => setWhatsappBannerOpen(true), 3500);
+      return () => window.clearTimeout(timer);
+    }
+  }, []);
+
+  const dismissWhatsappBanner = () => {
+    setWhatsappBannerOpen(false);
+    try {
+      sessionStorage.setItem(WHATSAPP_BANNER_DISMISSED, "true");
+    } catch {
+      // Dismissal remains effective for the current render.
+    }
+  };
 
   return (
     <>
+      {whatsappBannerOpen && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-24 left-4 right-4 sm:bottom-6 sm:left-auto sm:right-24 z-[69] sm:w-[360px] rounded-2xl bg-white border border-[#25D366]/30 shadow-2xl p-4 animate-in fade-in slide-in-from-bottom-4 duration-300"
+        >
+          <button
+            type="button"
+            onClick={dismissWhatsappBanner}
+            aria-label="Dismiss WhatsApp prompt"
+            className="absolute top-3 right-3 text-gray-400 hover:text-gray-700 transition-colors"
+          >
+            <X className="h-4 w-4" />
+          </button>
+          <div className="flex items-start gap-3 pr-5">
+            <div className="h-10 w-10 rounded-full bg-[#25D366]/10 text-[#1ebe57] flex items-center justify-center shrink-0">
+              <MessageCircle className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-poppins font-semibold text-primary leading-tight">Need help planning your build?</p>
+              <p className="mt-1 text-sm text-gray-600 font-open-sans leading-relaxed">
+                Tap below to type directly to the Lum Tech team on WhatsApp.
+              </p>
+            </div>
+          </div>
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe57] text-white px-4 py-2.5 font-poppins font-semibold text-sm transition-colors"
+          >
+            <MessageCircle className="h-4 w-4" />
+            Chat on WhatsApp
+          </a>
+        </div>
+      )}
+
       <div className="fixed bottom-6 right-6 z-[70] flex flex-col items-end gap-3">
         {expanded && (
           <div className="flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-4 duration-200">
