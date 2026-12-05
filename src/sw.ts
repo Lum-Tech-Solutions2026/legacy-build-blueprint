@@ -15,7 +15,7 @@ precacheAndRoute(self.__WB_MANIFEST);
 
 // Supabase API calls: try the network first, fall back to cache when offline
 registerRoute(
-  ({ url }) => url.origin === "https://tugfihcysrphyxadpcrz.supabase.co",
+  ({ url }) => url.origin === "https://ughkvrhxibemhjygywdf.supabase.co",
   new NetworkFirst({
     cacheName: "supabase-api-cache",
     networkTimeoutSeconds: 5,
