@@ -61,7 +61,10 @@ const Auth = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const redirectTo = `${window.location.origin}/auth?mode=reset`;
+      // Always send production recovery emails to the public admin URL.
+      // Using window.location.origin here can generate localhost links when
+      // the reset request is made from a local development build.
+      const redirectTo = "https://building.lumtechsolutions.co.za/auth?mode=reset";
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
       if (error) throw error;
       setResetSent(true);
