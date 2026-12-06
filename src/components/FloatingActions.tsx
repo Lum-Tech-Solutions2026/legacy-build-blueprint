@@ -4,6 +4,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import QuoteForm from "@/components/QuoteForm";
+import { trackEvent } from "@/lib/analytics";
 
 const WHATSAPP_NUMBER = "27634127228";
 const WHATSAPP_MESSAGE = encodeURIComponent(
@@ -67,6 +68,7 @@ const FloatingActions = () => {
           </div>
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+            onClick={() => trackEvent("whatsapp_click")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe57] text-white px-4 py-2.5 font-poppins font-semibold text-sm transition-colors"
@@ -89,6 +91,7 @@ const FloatingActions = () => {
             </button>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+              onClick={() => trackEvent("whatsapp_click")}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe57] text-white pl-4 pr-5 py-3 rounded-full shadow-lg font-poppins font-semibold text-sm transition-transform hover:scale-105"
