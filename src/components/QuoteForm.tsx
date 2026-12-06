@@ -9,6 +9,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Loader2, Send, CheckCircle2 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 const PROJECT_TYPES = [
   "New Home Construction",
@@ -46,6 +47,7 @@ const QuoteForm = ({ source, compact = false, onSuccess }: QuoteFormProps) => {
         source: form.heardFrom || source,
       });
       if (error) throw error;
+      trackEvent("quote_request");
       setSubmitted(true);
       toast({ title: "Quote request sent!", description: "We'll get back to you within 24 hours." });
       onSuccess?.();
