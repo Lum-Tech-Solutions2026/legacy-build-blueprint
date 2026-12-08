@@ -58,6 +58,8 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/precast-construction" element={<PrecastConstruction />} />
+            <Route path="/precast-construction" element={<PrecastConstruction />} />
+            <Route path="/precast-homes-rental-units" element={<PrecastConstruction />} />
             <Route path="/maintenance" element={<Maintenance />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
