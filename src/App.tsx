@@ -13,6 +13,7 @@ import RouteAnalytics from "@/components/RouteAnalytics";
 import Index from "./pages/Index";
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
+const PrecastConstruction = lazy(() => import("./pages/PrecastConstruction"));
 const Maintenance = lazy(() => import("./pages/Maintenance"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
@@ -56,6 +57,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/precast-construction" element={<PrecastConstruction />} />
             <Route path="/maintenance" element={<Maintenance />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
