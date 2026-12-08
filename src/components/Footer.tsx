@@ -17,6 +17,7 @@ const Footer = () => {
     { label: "Project Management", slug: "project-management" },
     { label: "Turnkey Project Solutions", slug: "turnkey-project-solutions" },
     { label: "Architectural Drawings & BOQs", slug: "architectural-drawings-boq" },
+    { label: "Precast Homes & Rental Units", slug: "precast-construction" },
   ];
 
   return (
@@ -85,7 +86,7 @@ const Footer = () => {
             <ul className="space-y-2 text-gray-300 font-open-sans">
               {footerServices.map((service) => (
                 <li key={service.slug}>
-                  <Link to={`/services#${service.slug}`} className="hover:text-accent transition-colors">
+                  <Link to={service.slug === "precast-construction" ? "/services/precast-construction" : `/services#${service.slug}`} className="hover:text-accent transition-colors">
                     {service.label}
                   </Link>
                 </li>

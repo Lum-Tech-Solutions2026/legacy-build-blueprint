@@ -10,6 +10,11 @@ const Services = () => {
       title: "New Home Construction",
     },
     {
+      slug: "precast-construction",
+      icon: <Building2 className="h-10 w-10 text-accent" />,
+      title: "Precast Homes & Rental Units",
+    },
+    {
       slug: "commercial-construction",
       icon: <Building2 className="h-10 w-10 text-accent" />,
       title: "Commercial Construction",
@@ -67,7 +72,7 @@ const Services = () => {
             {services.map((service) => (
               <Link
                 key={service.slug}
-                to={service.slug === "maintenance" ? "/maintenance" : `/services#${service.slug}`}
+                to={service.slug === "maintenance" ? "/maintenance" : service.slug === "precast-construction" ? "/services/precast-construction" : `/services#${service.slug}`}
                 className="group bg-white p-6 md:p-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 border-t-4 border-accent flex flex-col items-center text-center gap-3"
               >
                 {service.icon}

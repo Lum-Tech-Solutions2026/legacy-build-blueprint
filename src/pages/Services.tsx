@@ -24,6 +24,22 @@ const Services = () => {
     },
     {
       icon: <Building className="h-16 w-16 text-accent" />,
+      slug: "precast-construction",
+      title: "Precast Homes & Rental Units",
+      description: "Practical precast building solutions for homes, backyard rental units, and repeatable small developments. We focus on the complete system: design coordination, foundations, connections, drainage, services, finishes, and handover.",
+      features: [
+        "Precast home and rental-unit feasibility planning",
+        "Repeatable layouts and practical space planning",
+        "Foundation, slab, panel, and roof-interface coordination",
+        "Drainage, damp-proofing, and weather-detail planning",
+        "Electrical and plumbing route coordination",
+        "BOQs, construction supervision, and quality checks"
+      ],
+      process: "We begin with the site, access, services, unit brief, and intended use. We then coordinate the required drawings and professionals, define the scope and BOQ, and manage the installation and finishing sequence through inspection and handover.",
+      detailPath: "/services/precast-construction"
+    },
+    {
+      icon: <Building className="h-16 w-16 text-accent" />,
       slug: "commercial-construction",
       title: "Commercial Construction",
       description: "Offices, shops, and industrial spaces designed for functionality and durability. We understand the unique requirements of commercial projects.",
@@ -214,8 +230,8 @@ const Services = () => {
                     </div>
 
                     <Button asChild className="bg-accent hover:bg-accent/90 text-white font-poppins font-semibold">
-                      <Link to={`/contact?service=${encodeURIComponent(service.title)}`}>
-                        Get Quote for {service.title}
+                      <Link to={service.detailPath ?? `/contact?service=${encodeURIComponent(service.title)}`}>
+                        {service.detailPath ? "Explore Precast Solutions" : `Get Quote for ${service.title}`}
                       </Link>
                     </Button>
                   </div>
