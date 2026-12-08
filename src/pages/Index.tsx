@@ -6,6 +6,7 @@ import About from "@/components/About";
 import Compliance from "@/components/Compliance";
 import FeaturedService from "@/components/FeaturedService";
 import Services from "@/components/Services";
+import FAQSection from "@/components/FAQSection";
 import Testimonials from "@/components/Testimonials";
 import BottomCTA from "@/components/BottomCTA";
 import SEO from "@/components/SEO";
@@ -26,6 +27,7 @@ const Index = () => {
         <Compliance />
         <FeaturedService />
         <Services />
+        <FAQSection />
         <Testimonials />
         <BottomCTA />
       </main>

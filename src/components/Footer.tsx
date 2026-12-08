@@ -70,6 +70,9 @@ const Footer = () => {
               <Link to="/blog" className="block text-gray-300 hover:text-accent transition-colors font-open-sans">
                 Blog
               </Link>
+              <Link to="/faq" className="block text-gray-300 hover:text-accent transition-colors font-open-sans">
+                FAQs
+              </Link>
               <Link to="/contact" className="block text-gray-300 hover:text-accent transition-colors font-open-sans">
                 Contact
               </Link>
