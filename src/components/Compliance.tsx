@@ -6,7 +6,7 @@ const Compliance = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
           <FileCheck2 className="h-12 w-12 text-accent mx-auto mb-6" />
-          <h2 className="text-3xl md:text-4xl font-poppins font-bold mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold mb-6 text-balance">
             Committed to Quality and Regulatory Compliance
           </h2>
           <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>

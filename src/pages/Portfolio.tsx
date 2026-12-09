@@ -136,7 +136,7 @@ const Portfolio = () => {
       <main>
         <section className="bg-primary text-white py-20">
           <div className="container mx-auto px-4 text-center max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-6">Our Work</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6 text-balance">Our Work</h1>
             <div className="w-24 h-1 bg-construction-blue mx-auto mb-8" />
             <p className="text-xl font-open-sans text-gray-200">
               A showcase of completed projects across KwaZulu-Natal — built with quality and care.
@@ -191,7 +191,7 @@ const Portfolio = () => {
                       )}
                       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary/90 to-transparent p-4">
                         <span className="text-xs text-accent font-poppins uppercase tracking-wide">{project.category}</span>
-                        <h3 className="text-white font-poppins font-semibold">{project.title}</h3>
+                        <h2 className="text-white font-poppins font-semibold text-lg">{project.title}</h2>
                         <div className="flex items-center gap-3 text-gray-300 text-xs mt-1">
                           {project.location && (
                             <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{project.location}</span>
@@ -223,7 +223,7 @@ const Portfolio = () => {
             <div className="p-6 border-b flex items-start justify-between gap-4">
               <div>
                 <span className="text-xs text-accent font-poppins uppercase tracking-wide">{selected.category}</span>
-                <h2 className="text-2xl font-poppins font-bold text-primary">{selected.title}</h2>
+                <h2 className="text-2xl font-poppins font-bold text-primary text-balance">{selected.title}</h2>
                 <div className="flex items-center gap-4 text-gray-500 text-sm mt-1">
                   {selected.location && <span className="flex items-center gap-1"><MapPin className="h-4 w-4" />{selected.location}</span>}
                   {selected.completion_year && <span className="flex items-center gap-1"><Calendar className="h-4 w-4" />{selected.completion_year}</span>}
@@ -241,7 +241,7 @@ const Portfolio = () => {
 
               {servicesList(selected.services_completed).length > 0 && (
                 <div>
-                  <h3 className="font-poppins font-semibold text-primary mb-2">Services Completed</h3>
+                  <h3 className="text-lg font-poppins font-semibold text-primary mb-2">Services Completed</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {servicesList(selected.services_completed).map((s) => (
                       <div key={s} className="flex items-center gap-2">
@@ -258,7 +258,7 @@ const Portfolio = () => {
                 if (items.length === 0) return null;
                 return (
                   <div key={phase}>
-                    <h3 className="font-poppins font-semibold text-primary mb-2">{PHASE_LABELS[phase]}</h3>
+                    <h3 className="text-lg font-poppins font-semibold text-primary mb-2">{PHASE_LABELS[phase]}</h3>
                     <div className="columns-2 sm:columns-3 gap-3">
                       {items.map((m) => (
                         <button

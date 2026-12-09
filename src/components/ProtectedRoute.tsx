@@ -19,7 +19,7 @@ const ProtectedRoute = ({ children }: { children: ReactNode }) => {
   if (!isAdmin) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
-        <h1 className="text-2xl font-poppins font-bold text-primary mb-2">Access Restricted</h1>
+        <h1 className="text-2xl font-poppins font-bold text-primary mb-2 text-balance">Access Restricted</h1>
         <p className="font-open-sans text-gray-600 max-w-md">
           Your account does not have admin access. Please contact the site administrator to be granted access.
         </p>

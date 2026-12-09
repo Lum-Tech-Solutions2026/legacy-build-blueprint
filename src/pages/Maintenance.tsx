@@ -121,7 +121,7 @@ const Maintenance = () => {
         {/* Hero */}
         <section className="bg-primary text-white py-20">
           <div className="container mx-auto px-4 text-center max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6 text-balance">
               Building Maintenance Services
             </h1>
             <div className="w-24 h-1 bg-construction-blue mx-auto mb-8" />
@@ -148,7 +148,7 @@ const Maintenance = () => {
         <section className="py-20 bg-construction-light">
           <div className="container mx-auto px-4">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-6 text-balance">
                 Our Maintenance Services
               </h2>
               <div className="w-24 h-1 bg-construction-blue mx-auto"></div>
@@ -177,7 +177,7 @@ const Maintenance = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h2 className="text-3xl font-poppins font-bold text-primary mb-4">
+                <h2 className="text-2xl sm:text-3xl font-poppins font-bold text-primary mb-4 text-balance">
                   Preventative Maintenance
                 </h2>
                 <p className="font-open-sans text-gray-600 leading-relaxed">
@@ -201,7 +201,7 @@ const Maintenance = () => {
         <section className="py-20 bg-primary text-white">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-poppins font-bold mb-6">Who We Serve</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold mb-6 text-balance">Who We Serve</h2>
               <div className="w-24 h-1 bg-construction-blue mx-auto"></div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
@@ -222,7 +222,7 @@ const Maintenance = () => {
         <section className="py-20">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-6 text-balance">
                 Why Choose Lum Tech Building Solutions?
               </h2>
               <div className="w-24 h-1 bg-construction-blue mx-auto"></div>
@@ -241,7 +241,7 @@ const Maintenance = () => {
         {/* CTA */}
         <section className="py-20 bg-gradient-accent">
           <div className="container mx-auto px-4 text-center max-w-3xl">
-            <h2 className="text-3xl md:text-4xl font-poppins font-bold text-accent-foreground mb-4">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-accent-foreground mb-4 text-balance">
               Request a Maintenance Service
             </h2>
             <p className="font-open-sans text-accent-foreground/90 mb-2 text-lg">

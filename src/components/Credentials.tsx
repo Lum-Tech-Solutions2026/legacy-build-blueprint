@@ -40,7 +40,7 @@ const Credentials = () => {
     <section className="py-12 bg-construction-light border-y border-black/5">
       <div className="container mx-auto px-4">
         <div className="text-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-poppins font-bold text-primary">
+          <h2 className="text-2xl md:text-3xl font-poppins font-bold text-primary text-balance">
             Planning. Compliance. Construction Confidence.
           </h2>
         </div>

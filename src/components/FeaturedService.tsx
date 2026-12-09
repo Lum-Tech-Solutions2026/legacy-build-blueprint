@@ -37,7 +37,7 @@ const FeaturedService = () => {
             </span>
           </div>
 
-          <h2 className="text-4xl md:text-6xl font-poppins font-extrabold mb-6 leading-tight [text-shadow:0_2px_16px_rgba(0,0,0,0.75)]">
+          <h2 className="text-3xl sm:text-3xl md:text-4xl lg:text-6xl font-poppins font-extrabold mb-6 leading-tight [text-shadow:0_2px_16px_rgba(0,0,0,0.75)] text-balance">
             Home Renovations &amp; <span className="text-construction-gold-text">Extensions</span>
           </h2>
 

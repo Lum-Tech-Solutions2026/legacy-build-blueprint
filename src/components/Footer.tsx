@@ -51,7 +51,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="text-lg font-poppins font-semibold text-accent">Quick Links</h4>
+            <h2 className="text-lg font-poppins font-semibold text-accent">Quick Links</h2>
             <nav className="space-y-2">
               <Link to="/" className="block text-gray-300 hover:text-accent transition-colors font-open-sans">
                 Home
@@ -82,7 +82,7 @@ const Footer = () => {
 
           {/* Services */}
           <div className="space-y-4">
-            <h4 className="text-lg font-poppins font-semibold text-accent">Our Services</h4>
+            <h2 className="text-lg font-poppins font-semibold text-accent">Our Services</h2>
             <ul className="space-y-2 text-gray-300 font-open-sans">
               {footerServices.map((service) => (
                 <li key={service.slug}>
@@ -96,7 +96,7 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div className="space-y-4">
-            <h4 className="text-lg font-poppins font-semibold text-accent">Contact Info</h4>
+            <h2 className="text-lg font-poppins font-semibold text-accent">Contact Info</h2>
             <div className="space-y-3">
               <div className="flex items-start space-x-3">
                 <MapPin className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />

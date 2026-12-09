@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
       <main>
         <section className="bg-primary text-white py-20">
           <div className="container mx-auto px-4 text-center max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-6">Privacy Policy</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6 text-balance">Privacy Policy</h1>
             <div className="w-24 h-1 bg-construction-blue mx-auto mb-8" />
             <p className="text-xl font-open-sans text-gray-200">
               How we collect, use, and protect your personal information
@@ -38,7 +38,7 @@ const PrivacyPolicy = () => {
               </p>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   1. Who We Are
                 </h2>
                 <p>
@@ -50,7 +50,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   2. Information We Collect
                 </h2>
                 <p>We collect personal information that you provide directly to us, including:</p>
@@ -65,7 +65,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   3. Why We Collect It
                 </h2>
                 <p>We process your personal information to:</p>
@@ -80,7 +80,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   4. Automated Communications
                 </h2>
                 <p>
@@ -94,7 +94,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   5. Sharing Your Information
                 </h2>
                 <p>
@@ -115,7 +115,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   6. Data Retention
                 </h2>
                 <p>
@@ -128,7 +128,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   7. Your Rights Under POPIA
                 </h2>
                 <p>You have the right to:</p>
@@ -143,7 +143,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   8. Security
                 </h2>
                 <p>
@@ -155,7 +155,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   9. Cookies
                 </h2>
                 <p>
@@ -166,7 +166,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   10. Changes to This Policy
                 </h2>
                 <p>
@@ -177,7 +177,7 @@ const PrivacyPolicy = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   11. Contact Us / Information Officer
                 </h2>
                 <p>

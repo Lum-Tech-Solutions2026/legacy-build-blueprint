@@ -31,7 +31,7 @@ const Testimonials = () => {
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-poppins font-bold text-primary mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-6 text-balance">
               Client Testimonials
             </h2>
             <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
@@ -75,9 +75,9 @@ const Testimonials = () => {
                 <div className="border-t border-gray-200 pt-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="font-poppins font-semibold text-primary">
+                      <h3 className="text-lg font-poppins font-semibold text-primary">
                         {testimonial.name}
-                      </h4>
+                      </h3>
                       <p className="font-open-sans text-sm text-gray-500">
                         {testimonial.location}
                       </p>

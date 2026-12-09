@@ -35,7 +35,7 @@ const About = () => {
         <section className="bg-primary text-white py-20">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6 text-balance">
                 About Lum Tech Building Solutions
               </h1>
               <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
@@ -53,7 +53,7 @@ const About = () => {
             <div className="max-w-6xl mx-auto">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6">
-                  <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary text-balance">
                     Our Story
                   </h2>
                   <p className="font-open-sans text-gray-600 leading-relaxed text-lg">
@@ -77,7 +77,7 @@ const About = () => {
                     <div className="flex items-center space-x-4 mb-4">
                       <Clock className="h-12 w-12 text-accent" />
                       <div>
-                        <h3 className="text-xl font-poppins font-bold text-primary">10+ Years</h3>
+                        <p className="text-xl font-poppins font-bold text-primary">10+ Years</p>
                         <p className="font-open-sans text-gray-600">of Excellence</p>
                       </div>
                     </div>
@@ -86,7 +86,7 @@ const About = () => {
                     <div className="flex items-center space-x-4 mb-4">
                       <Award className="h-12 w-12 text-accent" />
                       <div>
-                        <h3 className="text-xl font-poppins font-bold text-primary">NHBRC</h3>
+                        <p className="text-xl font-poppins font-bold text-primary">NHBRC</p>
                         <p className="font-open-sans text-gray-600">Registered & Certified</p>
                       </div>
                     </div>
@@ -95,7 +95,7 @@ const About = () => {
                     <div className="flex items-center space-x-4 mb-4">
                       <Users className="h-12 w-12 text-accent" />
                       <div>
-                        <h3 className="text-xl font-poppins font-bold text-primary">100+</h3>
+                        <p className="text-xl font-poppins font-bold text-primary">100+</p>
                         <p className="font-open-sans text-gray-600">Satisfied Clients</p>
                       </div>
                     </div>
@@ -111,7 +111,7 @@ const About = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-6">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-6 text-balance">
                   Our Vision &amp; Mission
                 </h2>
                 <div className="w-24 h-1 bg-construction-blue mx-auto" />
@@ -147,7 +147,7 @@ const About = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-6">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-6 text-balance">
                   Our Values
                 </h2>
                 <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
@@ -180,7 +180,7 @@ const About = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <HardHat className="h-16 w-16 text-accent mx-auto mb-6" />
-              <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-6 text-balance">
                 Our Safety Commitment
               </h2>
               <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
@@ -213,7 +213,7 @@ const About = () => {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
               <Award className="h-20 w-20 text-accent mx-auto mb-6" />
-              <h2 className="text-3xl md:text-4xl font-poppins font-bold mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold mb-6 text-balance">
                 NHBRC Registered
               </h2>
               <p className="text-xl font-open-sans text-gray-200 leading-relaxed mb-8">

@@ -6,7 +6,7 @@ const BottomCTA = () => {
   return (
     <section className="py-20 bg-gradient-accent">
       <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl md:text-4xl font-poppins font-bold text-accent-foreground mb-6">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-accent-foreground mb-6 text-balance">
           Let's Build Something Exceptional Together
         </h2>
         <p className="font-open-sans text-accent-foreground/90 max-w-2xl mx-auto mb-10 text-lg leading-relaxed">

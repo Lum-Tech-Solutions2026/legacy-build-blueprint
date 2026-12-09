@@ -115,7 +115,7 @@ const Auth = () => {
         <Link to="/" className="flex justify-center mb-6">
           <img src={logo} alt="Lum Tech Building Solutions logo" className="h-14 w-auto" />
         </Link>
-        <h1 className="text-2xl font-poppins font-bold text-primary text-center mb-1">{heading}</h1>
+        <h1 className="text-2xl font-poppins font-bold text-primary text-center mb-1 text-balance">{heading}</h1>
         <p className="text-center text-gray-500 font-open-sans text-sm mb-6">{description}</p>
 
         {mode === "forgot" && resetSent ? (

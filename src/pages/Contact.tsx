@@ -68,7 +68,7 @@ const Contact = () => {
         <section className="bg-primary text-white py-20">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6 text-balance">
                 Contact Us
               </h1>
               <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
@@ -88,7 +88,7 @@ const Contact = () => {
                 {/* Contact Form */}
                 <div className="space-y-8">
                   <div>
-                    <h2 className="text-3xl font-poppins font-bold text-primary mb-4">
+                    <h2 className="text-2xl sm:text-3xl font-poppins font-bold text-primary mb-4 text-balance">
                       Send Us a Message
                     </h2>
                     <p className="font-open-sans text-gray-600">
@@ -211,7 +211,7 @@ const Contact = () => {
                 {/* Contact Information */}
                 <div className="space-y-8">
                   <div>
-                    <h2 className="text-3xl font-poppins font-bold text-primary mb-4">
+                    <h2 className="text-2xl sm:text-3xl font-poppins font-bold text-primary mb-4 text-balance">
                       Get In Touch
                     </h2>
                     <p className="font-open-sans text-gray-600">
@@ -224,7 +224,7 @@ const Contact = () => {
                     <div className="flex items-start space-x-4 p-6 bg-construction-light rounded-lg">
                       <MapPin className="h-8 w-8 text-accent mt-1 flex-shrink-0" />
                       <div>
-                        <h3 className="font-poppins font-semibold text-primary mb-2">Our Location</h3>
+                        <h3 className="text-lg font-poppins font-semibold text-primary mb-2">Our Location</h3>
                         <p className="font-open-sans text-gray-600">
                           5 Woodford Pl, Hayfields<br />
                           Pietermaritzburg KZN<br />
@@ -237,7 +237,7 @@ const Contact = () => {
                     <div className="flex items-start space-x-4 p-6 bg-construction-light rounded-lg">
                       <Phone className="h-8 w-8 text-accent mt-1 flex-shrink-0" />
                       <div>
-                        <h3 className="font-poppins font-semibold text-primary mb-2">Call Us</h3>
+                        <h3 className="text-lg font-poppins font-semibold text-primary mb-2">Call Us</h3>
                         <a 
                           href="tel:+27634127228" 
                           className="font-open-sans text-gray-600 hover:text-accent transition-colors text-lg"
@@ -254,7 +254,7 @@ const Contact = () => {
                     <div className="flex items-start space-x-4 p-6 bg-construction-light rounded-lg">
                       <Mail className="h-8 w-8 text-accent mt-1 flex-shrink-0" />
                       <div>
-                        <h3 className="font-poppins font-semibold text-primary mb-2">Email Us</h3>
+                        <h3 className="text-lg font-poppins font-semibold text-primary mb-2">Email Us</h3>
                         <a
                           href="mailto:projects@lumtechsolutions.co.za"
                           className="font-open-sans text-gray-600 hover:text-accent transition-colors break-all"
@@ -271,7 +271,7 @@ const Contact = () => {
                     <div className="flex items-start space-x-4 p-6 bg-construction-light rounded-lg">
                       <Clock className="h-8 w-8 text-accent mt-1 flex-shrink-0" />
                       <div>
-                        <h3 className="font-poppins font-semibold text-primary mb-2">Business Hours</h3>
+                        <h3 className="text-lg font-poppins font-semibold text-primary mb-2">Business Hours</h3>
                         <div className="font-open-sans text-gray-600 space-y-1">
                           <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
                           <p>Saturday: 8:00 AM - 2:00 PM</p>
@@ -283,7 +283,7 @@ const Contact = () => {
 
                   {/* Quick Actions */}
                   <div className="space-y-4">
-                    <h3 className="font-poppins font-semibold text-primary">Quick Actions</h3>
+                    <h3 className="text-lg font-poppins font-semibold text-primary">Quick Actions</h3>
                     <div className="space-y-3">
                       <a 
                         href="tel:+27634127228"
@@ -320,7 +320,7 @@ const Contact = () => {
         <section className="py-20 bg-construction-light">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl font-poppins font-bold text-primary mb-6">
+              <h2 className="text-2xl sm:text-3xl font-poppins font-bold text-primary mb-6 text-balance">
                 Find Us
               </h2>
               <p className="font-open-sans text-gray-600 mb-8">

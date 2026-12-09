@@ -55,7 +55,7 @@ const BlogPost = () => {
           <div className="flex justify-center py-32"><Loader2 className="h-8 w-8 animate-spin text-accent" /></div>
         ) : !post ? (
           <div className="py-32 text-center">
-            <h1 className="text-2xl font-poppins font-bold text-primary mb-4">Article not found</h1>
+            <h1 className="text-2xl font-poppins font-bold text-primary mb-4 text-balance">Article not found</h1>
             <Link to="/blog" className="text-accent font-semibold hover:underline">Back to blog</Link>
           </div>
         ) : (
@@ -68,7 +68,7 @@ const BlogPost = () => {
                 <Calendar className="h-4 w-4" />
                 {new Date(post.created_at).toLocaleDateString("en-ZA", { year: "numeric", month: "long", day: "numeric" })}
               </div>
-              <h1 className="text-3xl md:text-5xl font-poppins font-bold text-primary mb-6">{post.title}</h1>
+              <h1 className="text-3xl md:text-5xl font-poppins font-bold text-primary mb-6 text-balance">{post.title}</h1>
               {cover && <img src={cover} alt={post.title} className="w-full rounded-lg mb-8 aspect-video object-cover" />}
               <div className="prose max-w-none font-open-sans text-gray-700 leading-relaxed whitespace-pre-wrap text-lg">
                 {post.content}

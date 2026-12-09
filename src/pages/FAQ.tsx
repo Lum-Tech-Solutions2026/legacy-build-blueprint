@@ -28,7 +28,7 @@ const FAQ = () => {
         <div className="bg-primary text-white py-16 md:py-20">
           <div className="container mx-auto px-4 text-center max-w-3xl">
             <p className="text-construction-gold-text font-poppins font-semibold tracking-[0.16em] uppercase text-sm mb-3">Lum Tech Building Solutions</p>
-            <h1 className="text-4xl md:text-5xl font-poppins font-bold mb-4">Frequently Asked Questions</h1>
+            <h1 className="text-4xl md:text-5xl font-poppins font-bold mb-4 text-balance">Frequently Asked Questions</h1>
             <p className="text-white/80 text-lg font-open-sans leading-relaxed">Helpful information to help you plan your construction project with clarity and confidence.</p>
           </div>
         </div>

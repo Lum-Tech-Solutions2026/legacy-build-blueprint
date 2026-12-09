@@ -181,7 +181,7 @@ const Services = () => {
         <section className="bg-primary text-white py-20">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6 text-balance">
                 Our Services
               </h1>
               <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
@@ -203,7 +203,7 @@ const Services = () => {
                   <div className={`space-y-6 ${index % 2 === 1 ? 'lg:col-start-2' : ''}`}>
                     <div className="flex items-center space-x-4">
                       {service.icon}
-                      <h2 className="text-3xl font-poppins font-bold text-primary">
+                      <h2 className="text-2xl sm:text-3xl font-poppins font-bold text-primary text-balance">
                         {service.title}
                       </h2>
                     </div>
@@ -225,7 +225,7 @@ const Services = () => {
                     </div>
 
                     <div className="bg-construction-light p-6 rounded-lg">
-                      <h4 className="font-poppins font-semibold text-primary mb-2">Our Process:</h4>
+                      <h4 className="text-lg font-poppins font-semibold text-primary mb-2">Our Process:</h4>
                       <p className="font-open-sans text-gray-600">{service.process}</p>
                     </div>
 
@@ -260,7 +260,7 @@ const Services = () => {
         <section className="py-20 bg-primary text-white">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-3xl md:text-4xl font-poppins font-bold mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold mb-6 text-balance">
                 Ready to Start Your Project?
               </h2>
               <p className="text-xl font-open-sans text-gray-200 mb-8 leading-relaxed">

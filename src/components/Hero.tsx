@@ -25,7 +25,7 @@ const Hero = () => {
             <p className="text-[0.7rem] sm:text-sm md:text-base font-poppins font-semibold tracking-[0.08em] sm:tracking-[0.12em] md:tracking-[0.16em] leading-relaxed text-construction-gold-text mb-5 [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
               RESIDENTIAL CONSTRUCTION <span className="mx-2 text-white/70">|</span> PROJECT MANAGEMENT <span className="mx-2 text-white/70">|</span> BUILDING PLANS &amp; BOQs
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-poppins font-bold mb-8 leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-8 leading-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] text-balance">
               Building Better Starts With{" "}
               <span className="text-construction-gold-text">Better Planning.</span>
             </h1>
@@ -99,7 +99,7 @@ const Hero = () => {
           {/* Right: Quick Quote card */}
           <div className="lg:col-span-2">
             <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-md mx-auto">
-              <h2 className="font-poppins font-bold text-2xl text-primary mb-1">Get a Free Quote</h2>
+              <h2 className="font-poppins font-bold text-2xl text-primary mb-1 text-balance">Get a Free Quote</h2>
               <p className="text-gray-500 font-open-sans text-sm mb-5">
                 Tell us about your project — we'll respond within 24 hours.
               </p>

@@ -57,7 +57,7 @@ const Services = () => {
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-poppins font-bold text-primary mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-6 text-balance">
               Our Services
             </h2>
             <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>

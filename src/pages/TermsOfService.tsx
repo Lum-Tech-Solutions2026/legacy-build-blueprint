@@ -16,7 +16,7 @@ const TermsOfService = () => {
       <main>
         <section className="bg-primary text-white py-20">
           <div className="container mx-auto px-4 text-center max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-poppins font-bold mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold mb-6 text-balance">
               Terms of Service
             </h1>
             <div className="w-24 h-1 bg-construction-blue mx-auto mb-8" />
@@ -40,7 +40,7 @@ const TermsOfService = () => {
               </p>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   1. Use of This Website
                 </h2>
                 <p>
@@ -53,7 +53,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   2. Quotations &amp; Estimates
                 </h2>
                 <p>
@@ -66,7 +66,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   3. Project Work &amp; Scheduling
                 </h2>
                 <p>
@@ -80,7 +80,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   4. Automated Communications
                 </h2>
                 <p>
@@ -95,7 +95,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   5. Intellectual Property
                 </h2>
                 <p>
@@ -108,7 +108,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   6. Testimonials &amp; Portfolio
                 </h2>
                 <p>
@@ -121,7 +121,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   7. Limitation of Liability
                 </h2>
                 <p>
@@ -137,7 +137,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   8. Third-Party Links
                 </h2>
                 <p>
@@ -148,7 +148,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   9. Governing Law
                 </h2>
                 <p>
@@ -159,7 +159,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   10. Changes to These Terms
                 </h2>
                 <p>
@@ -170,7 +170,7 @@ const TermsOfService = () => {
               </div>
 
               <div>
-                <h2 className="text-2xl font-poppins font-bold text-primary mb-3">
+                <h2 className="text-2xl font-poppins font-bold text-primary mb-3 text-balance">
                   11. Contact Us
                 </h2>
                 <p>

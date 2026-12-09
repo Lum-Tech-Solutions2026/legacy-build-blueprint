@@ -47,7 +47,7 @@ const PrecastConstruction = () => (
         <div className="relative container mx-auto px-4">
           <div className="max-w-4xl">
             <p className="text-construction-gold-text font-poppins font-semibold tracking-[0.14em] uppercase text-sm mb-4">Dedicated construction service</p>
-            <h1 className="text-4xl md:text-6xl font-poppins font-bold leading-tight mb-6">Precast Homes & Rental Units Built With Better Planning</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-poppins font-bold leading-tight mb-6 text-balance">Precast Homes & Rental Units Built With Better Planning</h1>
             <p className="text-lg md:text-xl text-white/85 font-open-sans leading-relaxed max-w-3xl mb-8">A precast building is more than a fast wall system. It is a coordinated solution that must bring together sound design, foundations, connections, weather protection, services, finishes, and long-term maintenance.</p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-poppins font-bold px-7 py-6 text-base"><Link to="/contact?service=Precast%20Homes%20%26%20Rental%20Units">Plan My Precast Project <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
@@ -61,7 +61,7 @@ const PrecastConstruction = () => (
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <p className="text-accent font-poppins font-semibold tracking-[0.14em] uppercase text-sm mb-3">The right system for the right project</p>
-            <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-5">What makes a precast project work?</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-5 text-balance">What makes a precast project work?</h2>
             <p className="text-lg text-gray-600 font-open-sans leading-relaxed">Precast construction can offer repeatability, controlled production, and efficient installation. Those benefits are only realised when the design and site work are properly coordinated from the beginning.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
@@ -74,7 +74,7 @@ const PrecastConstruction = () => (
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-6xl">
           <div>
             <p className="text-accent font-poppins font-semibold tracking-[0.14em] uppercase text-sm mb-3">For owners and developers</p>
-            <h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-5">Precast solutions for rental income and family living</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-5 text-balance">Precast solutions for rental income and family living</h2>
             <p className="text-gray-600 font-open-sans leading-relaxed text-lg mb-6">Whether you are adding one backyard unit or planning several repeatable units, the project should be treated as a complete property investment. Layout, privacy, security, parking, refuse, water, electricity, drainage, access, and maintenance all affect the finished result.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{idealFor.map((item) => <div key={item} className="flex items-start gap-2"><CheckCircle2 className="h-5 w-5 text-accent mt-0.5 shrink-0" /><span className="font-open-sans text-gray-700">{item}</span></div>)}</div>
           </div>
@@ -88,19 +88,19 @@ const PrecastConstruction = () => (
 
       <section className="py-16 md:py-20 bg-white">
         <div className="container mx-auto px-4 max-w-5xl">
-          <div className="text-center mb-12"><p className="text-accent font-poppins font-semibold tracking-[0.14em] uppercase text-sm mb-3">From brief to handover</p><h2 className="text-3xl md:text-4xl font-poppins font-bold text-primary mb-4">Our practical precast project sequence</h2><p className="text-gray-600 font-open-sans text-lg">The exact sequence depends on the site and system selected, but these are the control points we expect to manage.</p></div>
+          <div className="text-center mb-12"><p className="text-accent font-poppins font-semibold tracking-[0.14em] uppercase text-sm mb-3">From brief to handover</p><h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-4 text-balance">Our practical precast project sequence</h2><p className="text-gray-600 font-open-sans text-lg">The exact sequence depends on the site and system selected, but these are the control points we expect to manage.</p></div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">{practicalStages.map((stage, index) => <div key={stage} className="flex gap-4 rounded-xl border border-border p-5"><div className="h-9 w-9 rounded-full bg-primary text-white flex items-center justify-center font-poppins font-bold shrink-0">{index + 1}</div><p className="font-open-sans text-gray-700 leading-relaxed">{stage}</p></div>)}</div>
         </div>
       </section>
 
       <section className="py-16 md:py-20 bg-construction-light">
         <div className="container mx-auto px-4 max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div><div className="flex items-center gap-3 mb-4"><ClipboardCheck className="h-7 w-7 text-accent" /><h2 className="text-2xl font-poppins font-bold text-primary">What we can coordinate</h2></div><ul className="space-y-3 font-open-sans text-gray-700">{["Project brief and site information review", "Practical layouts and space planning", "Drawings and coordination with registered professionals where required", "BOQs, scope definition, and quotation support", "Construction planning, supervision, and quality checks", "Progress communication and handover preparation"].map((item) => <li key={item} className="flex items-start gap-2"><ArrowRight className="h-4 w-4 text-accent mt-1 shrink-0" />{item}</li>)}</ul></div>
-          <div className="border-l-0 lg:border-l-2 border-accent/40 lg:pl-10"><h2 className="text-2xl font-poppins font-bold text-primary mb-4">Important project note</h2><p className="font-open-sans text-gray-600 leading-relaxed">Precast systems, foundations, structural connections, approvals, and services must be selected for the specific site and building design. Where required, we coordinate with the appropriate registered professionals and authorities. We do not replace engineering, architectural, geotechnical, or statutory sign-off with a generic online design.</p></div>
+          <div><div className="flex items-center gap-3 mb-4"><ClipboardCheck className="h-7 w-7 text-accent" /><h2 className="text-2xl font-poppins font-bold text-primary text-balance">What we can coordinate</h2></div><ul className="space-y-3 font-open-sans text-gray-700">{["Project brief and site information review", "Practical layouts and space planning", "Drawings and coordination with registered professionals where required", "BOQs, scope definition, and quotation support", "Construction planning, supervision, and quality checks", "Progress communication and handover preparation"].map((item) => <li key={item} className="flex items-start gap-2"><ArrowRight className="h-4 w-4 text-accent mt-1 shrink-0" />{item}</li>)}</ul></div>
+          <div className="border-l-0 lg:border-l-2 border-accent/40 lg:pl-10"><h2 className="text-2xl font-poppins font-bold text-primary mb-4 text-balance">Important project note</h2><p className="font-open-sans text-gray-600 leading-relaxed">Precast systems, foundations, structural connections, approvals, and services must be selected for the specific site and building design. Where required, we coordinate with the appropriate registered professionals and authorities. We do not replace engineering, architectural, geotechnical, or statutory sign-off with a generic online design.</p></div>
         </div>
       </section>
 
-      <section className="py-20 bg-primary text-white"><div className="container mx-auto px-4 text-center max-w-3xl"><Building2 className="h-12 w-12 text-construction-gold-text mx-auto mb-5" /><h2 className="text-3xl md:text-4xl font-poppins font-bold mb-5">Let’s plan the right precast solution for your site</h2><p className="text-white/80 font-open-sans text-lg leading-relaxed mb-8">Tell us whether you are planning a home, one rental unit, or a repeatable rental development. We will help you identify the next practical step.</p><Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-poppins font-bold px-8 py-6 text-base"><Link to="/contact?service=Precast%20Homes%20%26%20Rental%20Units">Request a Precast Consultation <ArrowRight className="ml-2 h-5 w-5" /></Link></Button></div></section>
+      <section className="py-20 bg-primary text-white"><div className="container mx-auto px-4 text-center max-w-3xl"><Building2 className="h-12 w-12 text-construction-gold-text mx-auto mb-5" /><h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold mb-5 text-balance">Let’s plan the right precast solution for your site</h2><p className="text-white/80 font-open-sans text-lg leading-relaxed mb-8">Tell us whether you are planning a home, one rental unit, or a repeatable rental development. We will help you identify the next practical step.</p><Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-poppins font-bold px-8 py-6 text-base"><Link to="/contact?service=Precast%20Homes%20%26%20Rental%20Units">Request a Precast Consultation <ArrowRight className="ml-2 h-5 w-5" /></Link></Button></div></section>
     </main>
     <Footer />
   </div>
