@@ -323,6 +323,7 @@ const Contact = () => {
               <h2 className="text-2xl sm:text-3xl font-poppins font-bold text-primary mb-6 text-balance">
                 Find Us
               </h2>
+          <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
               <p className="font-open-sans text-gray-600 mb-8">
                 Located in the heart of Pietermaritzburg, we serve clients throughout KwaZulu-Natal.
               </p>

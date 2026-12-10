@@ -216,6 +216,7 @@ const About = () => {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold mb-6 text-balance">
                 NHBRC Registered
               </h2>
+          <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
               <p className="text-xl font-open-sans text-gray-200 leading-relaxed mb-8">
                 We are proud members of the National Home Builders Registration Council, ensuring your project 
                 meets all required safety and quality standards. This registration provides you with peace of mind 

@@ -29,6 +29,7 @@ const Hero = () => {
               Building Better Starts With{" "}
               <span className="text-construction-gold-text">Better Planning.</span>
             </h1>
+          <div className="w-24 h-1 bg-construction-blue mx-auto lg:mx-0 mb-6"></div>
 
             <p className="text-lg sm:text-xl md:text-2xl font-open-sans mb-8 text-white max-w-2xl mx-auto lg:mx-0 leading-relaxed [text-shadow:0_2px_10px_rgba(0,0,0,0.85),0_1px_3px_rgba(0,0,0,0.9)]">
               From architectural drawings and Bills of Quantities to construction and project management,

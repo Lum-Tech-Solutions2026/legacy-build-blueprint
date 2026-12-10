@@ -9,6 +9,7 @@ const BottomCTA = () => {
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-accent-foreground mb-6 text-balance">
           Let's Build Something Exceptional Together
         </h2>
+          <div className="w-24 h-1 bg-white mx-auto mb-8"></div>
         <p className="font-open-sans text-accent-foreground/90 max-w-2xl mx-auto mb-10 text-lg leading-relaxed">
           Whether you are planning a new home, extending your property, renovating an existing
           space or undertaking a commercial project, our experienced team is ready to help bring

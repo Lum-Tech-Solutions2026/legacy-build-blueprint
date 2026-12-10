@@ -244,6 +244,7 @@ const Maintenance = () => {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-accent-foreground mb-4 text-balance">
               Request a Maintenance Service
             </h2>
+          <div className="w-24 h-1 bg-white mx-auto mb-8"></div>
             <p className="font-open-sans text-accent-foreground/90 mb-2 text-lg">
               Whether you require a once-off repair or ongoing building maintenance, our team is
               ready to assist.

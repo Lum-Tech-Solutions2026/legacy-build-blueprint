@@ -43,6 +43,7 @@ const Credentials = () => {
           <h2 className="text-2xl md:text-3xl font-poppins font-bold text-primary text-balance">
             Planning. Compliance. Construction Confidence.
           </h2>
+          <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 max-w-4xl mx-auto">
           {badges.map((badge, index) => (

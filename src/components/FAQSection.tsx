@@ -46,8 +46,8 @@ const FAQSection = ({ compact = false }: FAQSectionProps) => (
   <section className={`bg-construction-light ${compact ? "py-16" : "py-20 lg:py-24"}`} aria-labelledby="faq-heading">
     <div className="container mx-auto px-4">
       <div className="max-w-3xl mx-auto text-center mb-10">
-        <p className="text-accent font-poppins font-semibold tracking-[0.16em] uppercase text-sm mb-3">Clear answers before you build</p>
         <h2 id="faq-heading" className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold text-primary mb-4 text-balance">Frequently Asked Questions</h2>
+          <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
         <p className="text-gray-600 font-open-sans text-lg">Planning a building project can feel overwhelming. Here are answers to the questions clients ask us most often.</p>
       </div>
 

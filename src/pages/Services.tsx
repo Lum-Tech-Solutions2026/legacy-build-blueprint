@@ -263,6 +263,7 @@ const Services = () => {
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-poppins font-bold mb-6 text-balance">
                 Ready to Start Your Project?
               </h2>
+          <div className="w-24 h-1 bg-construction-blue mx-auto mb-8"></div>
               <p className="text-xl font-open-sans text-gray-200 mb-8 leading-relaxed">
                 Get in touch with our expert team today for a free consultation and detailed quote. 
                 We're here to turn your vision into reality with professional service and quality workmanship.
