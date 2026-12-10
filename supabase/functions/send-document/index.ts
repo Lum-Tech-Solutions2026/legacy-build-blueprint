@@ -153,6 +153,24 @@ Deno.serve(async (req: Request) => {
       return new Response(JSON.stringify({ error: "could not resolve client contact details" }), { status: 400 });
     }
 
+    const scopeKey = `${kind}:${id}:${kind}_sent:${channel}`;
+    const { data: claim, error: claimError } = await admin.rpc("claim_automation_step", {
+      p_scope_key: scopeKey,
+      p_entity_id: id,
+      p_step: `${kind}_sent`,
+      p_channel: channel,
+      p_lease_seconds: 600,
+    });
+    if (claimError) {
+      return new Response(JSON.stringify({ error: `send claim failed: ${claimError.message}` }), { status: 500 });
+    }
+    if (claim === "sent") {
+      return new Response(JSON.stringify({ ok: true, already_sent: true }), { headers: { "Content-Type": "application/json" } });
+    }
+    if (claim !== "claimed") {
+      return new Response(JSON.stringify({ error: "another send for this document is already in progress" }), { status: 409 });
+    }
+
     // Upload the PDF to the private documents bucket
     const path = `${kind}s/${filename}`;
     const bytes = base64ToUint8Array(pdf_base64);
@@ -161,6 +179,7 @@ Deno.serve(async (req: Request) => {
       upsert: true,
     });
     if (uploadError) {
+      await admin.rpc("complete_automation_step", { p_scope_key: scopeKey, p_status: "failed", p_detail: uploadError.message });
       return new Response(JSON.stringify({ error: `upload failed: ${uploadError.message}` }), { status: 500 });
     }
 
@@ -187,6 +206,12 @@ Deno.serve(async (req: Request) => {
       pdf_url: path,
       ...(sendResult.ok ? { last_sent_at: new Date().toISOString(), last_sent_channel: channel } : {}),
     }).eq("id", id);
+
+    await admin.rpc("complete_automation_step", {
+      p_scope_key: scopeKey,
+      p_status: sendResult.ok ? "sent" : "failed",
+      p_detail: sendResult.ok ? `to ${channel === "email" ? client.email : client.phone}` : sendResult.reason,
+    });
 
     await admin.from("automation_log").insert({
       lead_id: null,

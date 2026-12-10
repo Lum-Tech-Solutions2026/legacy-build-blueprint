@@ -101,18 +101,21 @@ const AdminQuotes = () => {
     if (validLines.length === 0) { toast({ title: "Add at least one line item", variant: "destructive" }); return; }
 
     setSaving(true);
-    const { data: quote, error } = await supabase
-      .from("quotes")
-      .insert({
-        client_id: form.client_id,
-        project_id: form.project_id || null,
-        description: form.description || null,
-        status: form.status,
-        expiry_date: form.expiry_date || null,
-        amount: lineTotal,
-      })
-      .select()
-      .single();
+    const { data, error } = await supabase.rpc("create_quote_with_items", {
+      p_client_id: form.client_id,
+      p_project_id: form.project_id || null,
+      p_description: form.description,
+      p_status: form.status,
+      p_expiry_date: form.expiry_date || null,
+      p_amount: lineTotal,
+      p_items: validLines.map((l, idx) => ({
+        description: l.description,
+        quantity: Number(l.quantity) || 1,
+        unit_price: Number(l.unit_price) || 0,
+        sort_order: idx,
+      })),
+    });
+    const quote = data as unknown as Quote | null;
 
     if (error || !quote) {
       toast({ title: "Save failed", description: error?.message, variant: "destructive" });
@@ -120,21 +123,7 @@ const AdminQuotes = () => {
       return;
     }
 
-    const { error: itemsError } = await supabase.from("quote_items").insert(
-      validLines.map((l, idx) => ({
-        quote_id: quote.id,
-        description: l.description,
-        quantity: Number(l.quantity) || 1,
-        unit_price: Number(l.unit_price) || 0,
-        sort_order: idx,
-      }))
-    );
-
-    if (itemsError) {
-      toast({ title: "Quote saved, but line items failed", description: itemsError.message, variant: "destructive" });
-    } else {
-      toast({ title: `Quote ${quote.quote_number} created` });
-    }
+    toast({ title: `Quote ${quote.quote_number} created` });
     setForm(emptyForm);
     setLines([{ ...emptyLine }]);
     setShowForm(false);

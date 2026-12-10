@@ -119,33 +119,22 @@ const AdminLeads = () => {
     if (!converting) return;
     setSaving(true);
     try {
-      const { data: client, error: clientErr } = await supabase
-        .from("clients")
-        .insert({ name: converting.name, email: converting.email, phone: converting.phone })
-        .select()
-        .single();
-      if (clientErr) throw clientErr;
-
-      const { error: projectErr } = await supabase.from("projects").insert({
-        client_id: client.id,
-        title: converting.project_type || "New Project",
-        description: converting.message,
-        status: "quoted",
-        budget: convertBudget ? Number(convertBudget) : 0,
+      const { error } = await supabase.rpc("convert_lead_to_client_project", {
+        p_lead_id: converting.id,
+        p_budget: convertBudget ? Number(convertBudget) : 0,
       });
-      if (projectErr) throw projectErr;
-
-      const { error: leadErr } = await supabase
-        .from("leads")
-        .update({ status: "won", client_id: client.id })
-        .eq("id", converting.id);
-      if (leadErr) throw leadErr;
+      if (error) throw error;
 
       toast({ title: "Converted to client + project" });
       setConverting(null);
       load();
-    } catch (err: any) {
-      toast({ title: "Conversion failed", description: err.message, variant: "destructive" });
+    } catch (err: unknown) {
+      const description = err instanceof Error ? err.message : String(err);
+      toast({
+        title: description.toLowerCase().includes("already converted") ? "Lead already converted" : "Conversion failed",
+        description,
+        variant: "destructive",
+      });
     } finally {
       setSaving(false);
     }

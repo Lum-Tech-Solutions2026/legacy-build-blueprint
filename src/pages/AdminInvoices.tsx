@@ -93,17 +93,20 @@ const AdminInvoices = () => {
     if (validLines.length === 0) { toast({ title: "Add at least one line item", variant: "destructive" }); return; }
 
     setSaving(true);
-    const { data: invoice, error } = await supabase
-      .from("invoices")
-      .insert({
-        project_id: form.project_id,
-        status: form.status,
-        due_date: form.due_date || null,
-        amount: lineSubtotal,
-        vat: lineSubtotal * VAT_RATE,
-      })
-      .select()
-      .single();
+    const { data, error } = await supabase.rpc("create_invoice_with_items", {
+      p_project_id: form.project_id,
+      p_status: form.status,
+      p_due_date: form.due_date || null,
+      p_amount: lineSubtotal,
+      p_vat: lineSubtotal * VAT_RATE,
+      p_items: validLines.map((l, idx) => ({
+        description: l.description,
+        quantity: Number(l.quantity) || 1,
+        unit_price: Number(l.unit_price) || 0,
+        sort_order: idx,
+      })),
+    });
+    const invoice = data as unknown as Invoice | null;
 
     if (error || !invoice) {
       toast({ title: "Save failed", description: error?.message, variant: "destructive" });
@@ -111,21 +114,7 @@ const AdminInvoices = () => {
       return;
     }
 
-    const { error: itemsError } = await supabase.from("invoice_items").insert(
-      validLines.map((l, idx) => ({
-        invoice_id: invoice.id,
-        description: l.description,
-        quantity: Number(l.quantity) || 1,
-        unit_price: Number(l.unit_price) || 0,
-        sort_order: idx,
-      }))
-    );
-
-    if (itemsError) {
-      toast({ title: "Invoice saved, but line items failed", description: itemsError.message, variant: "destructive" });
-    } else {
-      toast({ title: `Invoice ${invoice.invoice_number} created` });
-    }
+    toast({ title: `Invoice ${invoice.invoice_number} created` });
     setForm(emptyForm);
     setLines([{ ...emptyLine }]);
     setShowForm(false);

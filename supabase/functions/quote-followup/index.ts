@@ -122,17 +122,24 @@ Deno.serve(async (req: Request) => {
     let sent = 0, skipped = 0, failed = 0;
 
     for (const quote of quotes ?? []) {
-      const { data: alreadySent } = await supabase
-        .from("automation_log")
-        .select("id")
-        .eq("quote_id", quote.id)
-        .eq("step", "quote_followup_48h")
-        .eq("status", "sent")
-        .maybeSingle();
-      if (alreadySent) { skipped++; continue; }
+      const scopeKey = `quote:${quote.id}:quote_followup_48h:email`;
+      const { data: claim, error: claimError } = await supabase.rpc("claim_automation_step", {
+        p_scope_key: scopeKey,
+        p_entity_id: quote.id,
+        p_step: "quote_followup_48h",
+        p_channel: "email",
+        p_lease_seconds: 600,
+      });
+      if (claimError) throw claimError;
+      if (claim !== "claimed") { skipped++; continue; }
 
-      const client = (quote as any).clients;
+      const client = quote.clients as { name?: string; email?: string | null } | null;
       if (!template?.body || !client?.email) {
+        await supabase.rpc("complete_automation_step", {
+          p_scope_key: scopeKey,
+          p_status: "skipped",
+          p_detail: !template?.body ? "template missing" : "client has no email",
+        });
         await supabase.from("automation_log").insert({
           quote_id: quote.id, step: "quote_followup_48h", channel: "email",
           status: "skipped", detail: !template?.body ? "template missing" : "client has no email",
@@ -145,12 +152,19 @@ Deno.serve(async (req: Request) => {
       const subject = template.subject || "Following up on your quote";
       const result = await sendEmail(client.email, subject, body);
 
+      await supabase.rpc("complete_automation_step", {
+        p_scope_key: scopeKey,
+        p_status: result.ok ? "sent" : "failed",
+        p_detail: result.ok ? `to ${client.email}` : result.reason,
+      });
+
       await supabase.from("automation_log").insert({
         quote_id: quote.id, step: "quote_followup_48h", channel: "email",
         status: result.ok ? "sent" : "failed",
         detail: result.ok ? `to ${client.email}` : result.reason,
       });
-      result.ok ? sent++ : failed++;
+      if (result.ok) sent++;
+      else failed++;
     }
 
     return new Response(JSON.stringify({ checked: quotes?.length ?? 0, sent, skipped, failed }), {

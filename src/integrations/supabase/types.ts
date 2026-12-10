@@ -783,6 +783,54 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_automation_step: {
+        Args: {
+          p_channel?: string | null
+          p_entity_id: string
+          p_lease_seconds?: number
+          p_scope_key: string
+          p_step: string
+        }
+        Returns: string
+      }
+      complete_automation_step: {
+        Args: {
+          p_detail?: string | null
+          p_scope_key: string
+          p_status: string
+        }
+        Returns: boolean
+      }
+      convert_lead_to_client_project: {
+        Args: {
+          p_budget?: number
+          p_lead_id: string
+        }
+        Returns: Json
+      }
+      create_invoice_with_items: {
+        Args: {
+          p_amount: number
+          p_due_date?: string | null
+          p_items: Json
+          p_project_id: string
+          p_status: string
+          p_vat: number
+        }
+        Returns: Json
+      }
+      create_quote_with_items: {
+        Args: {
+          p_amount: number
+          p_client_id: string
+          p_description?: string | null
+          p_expiry_date?: string | null
+          p_items: Json
+          p_project_id?: string | null
+          p_status: string
+        }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

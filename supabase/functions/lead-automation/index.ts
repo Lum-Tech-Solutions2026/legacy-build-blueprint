@@ -117,6 +117,21 @@ Deno.serve(async (req: Request) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
+    const pipelineKey = `lead:${lead.id}:lead_automation:pipeline`;
+    const { data: pipelineClaim, error: pipelineClaimError } = await supabase.rpc("claim_automation_step", {
+      p_scope_key: pipelineKey,
+      p_entity_id: lead.id,
+      p_step: "lead_automation",
+      p_channel: "pipeline",
+      p_lease_seconds: 600,
+    });
+    if (pipelineClaimError) throw pipelineClaimError;
+    if (pipelineClaim !== "claimed") {
+      return new Response(JSON.stringify({ ok: true, duplicate: true, status: pipelineClaim }), {
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
     const log = async (step: string, channel: string | null, status: "sent" | "failed" | "skipped", detail: string) => {
       await supabase.from("automation_log").insert({ lead_id: lead.id, step, channel, status, detail });
     };
@@ -186,6 +201,11 @@ Deno.serve(async (req: Request) => {
       await log("push_notification", "push", "failed", String(pushErr));
     }
 
+    await supabase.rpc("complete_automation_step", {
+      p_scope_key: pipelineKey,
+      p_status: "sent",
+      p_detail: "lead automation pipeline completed",
+    });
     return new Response(JSON.stringify({ ok: true }), { headers: { "Content-Type": "application/json" } });
   } catch (err) {
     return new Response(JSON.stringify({ error: String(err) }), { status: 500 });
