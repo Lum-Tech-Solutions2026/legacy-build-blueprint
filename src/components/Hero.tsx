@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Phone, Mail, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-construction.jpg";
-import QuoteForm from "@/components/QuoteForm";
+import LazyQuoteForm from "@/components/LazyQuoteForm";
 
 const Hero = () => {
   return (
@@ -92,7 +92,7 @@ const Hero = () => {
               <p className="text-gray-500 font-open-sans text-sm mb-5">
                 Tell us about your project — we'll respond within 24 hours.
               </p>
-              <QuoteForm source="hero_quick_quote" compact />
+              <LazyQuoteForm source="hero_quick_quote" compact />
             </div>
           </div>
         </div>

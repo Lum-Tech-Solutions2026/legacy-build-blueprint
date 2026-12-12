@@ -3,7 +3,7 @@ import { MessageCircle, ClipboardList, X } from "lucide-react";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
-import QuoteForm from "@/components/QuoteForm";
+import LazyQuoteForm from "@/components/LazyQuoteForm";
 import { useLocation } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -131,7 +131,7 @@ const FloatingActions = () => {
           <DialogHeader>
             <DialogTitle className="font-poppins text-2xl text-primary">Get a Free Quote</DialogTitle>
           </DialogHeader>
-          <QuoteForm source="floating_cta" onSuccess={() => setTimeout(() => setQuoteOpen(false), 2500)} />
+          <LazyQuoteForm source="floating_cta" onSuccess={() => setTimeout(() => setQuoteOpen(false), 2500)} />
         </DialogContent>
       </Dialog>
     </>

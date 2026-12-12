@@ -22,7 +22,7 @@ const PROJECT_TYPES = [
   "Other",
 ];
 
-interface QuoteFormProps {
+export interface QuoteFormProps {
   source: string;
   compact?: boolean;
   onSuccess?: () => void;
