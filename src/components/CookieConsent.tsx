@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Cookie } from "lucide-react";
 
@@ -7,6 +7,8 @@ const STORAGE_KEY = "lumtech_cookie_consent";
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
+  const { pathname } = useLocation();
+  const hidden = pathname.startsWith("/admin") || pathname === "/auth";
 
   useEffect(() => {
     try {
@@ -25,9 +27,10 @@ const CookieConsent = () => {
       // ignore storage failures, just dismiss the banner
     }
     setVisible(false);
+    window.dispatchEvent(new Event("lumtech-cookie-decided"));
   };
 
-  if (!visible) return null;
+  if (!visible || hidden) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[60] bg-primary border-t border-white/10 shadow-2xl">

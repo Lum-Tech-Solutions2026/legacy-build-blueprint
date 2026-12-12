@@ -4,20 +4,34 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
 } from "@/components/ui/dialog";
 import QuoteForm from "@/components/QuoteForm";
+import { useLocation } from "react-router-dom";
 import { trackEvent } from "@/lib/analytics";
+import { whatsappUrl } from "@/lib/whatsapp";
 
-const WHATSAPP_NUMBER = "27634127228";
-const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hi Lum Tech Building Solutions, I'd like to discuss my building project and request a quote."
-);
+const COOKIE_KEY = "lumtech_cookie_consent";
+const cookieIsPending = () => {
+  try { return localStorage.getItem(COOKIE_KEY) === null; } catch { return true; }
+};
+
 const WHATSAPP_BANNER_DISMISSED = "lumtech-whatsapp-banner-dismissed";
 
 const FloatingActions = () => {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [whatsappBannerOpen, setWhatsappBannerOpen] = useState(false);
+  const [cookiePending, setCookiePending] = useState(cookieIsPending());
+  const { pathname } = useLocation();
+  // Not shown inside the admin app or on the login page.
+  const hidden = pathname.startsWith("/admin") || pathname === "/auth";
 
   useEffect(() => {
+    const done = () => setCookiePending(false);
+    window.addEventListener("lumtech-cookie-decided", done);
+    return () => window.removeEventListener("lumtech-cookie-decided", done);
+  }, []);
+
+  useEffect(() => {
+    if (hidden || cookiePending) return;
     try {
       if (sessionStorage.getItem(WHATSAPP_BANNER_DISMISSED) !== "true") {
         const timer = window.setTimeout(() => setWhatsappBannerOpen(true), 3500);
@@ -28,7 +42,7 @@ const FloatingActions = () => {
       const timer = window.setTimeout(() => setWhatsappBannerOpen(true), 3500);
       return () => window.clearTimeout(timer);
     }
-  }, []);
+  }, [hidden, cookiePending]);
 
   const dismissWhatsappBanner = () => {
     setWhatsappBannerOpen(false);
@@ -38,6 +52,8 @@ const FloatingActions = () => {
       // Dismissal remains effective for the current render.
     }
   };
+
+  if (hidden) return null;
 
   return (
     <>
@@ -62,12 +78,12 @@ const FloatingActions = () => {
             <div>
               <p className="font-poppins font-semibold text-primary leading-tight">Need help planning your build?</p>
               <p className="mt-1 text-sm text-gray-600 font-open-sans leading-relaxed">
-                Tap below to type directly to the Lum Tech team on WhatsApp.
+                Chat with our team on WhatsApp for a quick answer or a free quote.
               </p>
             </div>
           </div>
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+            href={whatsappUrl()}
             onClick={() => trackEvent("whatsapp_click")}
             target="_blank"
             rel="noopener noreferrer"
@@ -79,7 +95,7 @@ const FloatingActions = () => {
         </div>
       )}
 
-      <div className="fixed bottom-6 right-6 z-[70] flex flex-col items-end gap-3">
+      <div className={`fixed right-6 z-[70] flex flex-col items-end gap-3 transition-all ${cookiePending ? "bottom-52 sm:bottom-28" : "bottom-6"}`}>
         {expanded && (
           <div className="flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-4 duration-200">
             <button
@@ -90,7 +106,7 @@ const FloatingActions = () => {
               Get a Free Quote
             </button>
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`}
+              href={whatsappUrl()}
               onClick={() => trackEvent("whatsapp_click")}
               target="_blank"
               rel="noopener noreferrer"

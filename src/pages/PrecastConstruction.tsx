@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { ArrowRight, Building2, CheckCircle2, ClipboardCheck, Droplets, Home, MessageCircle, Ruler, ShieldCheck, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
@@ -50,7 +51,7 @@ const PrecastConstruction = () => (
             <p className="text-lg md:text-xl text-white/85 font-open-sans leading-relaxed max-w-3xl mb-8">A precast building is more than a fast wall system. It is a coordinated solution that must bring together sound design, foundations, connections, weather protection, services, finishes, and long-term maintenance.</p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-poppins font-bold px-7 py-6 text-base"><Link to="/contact?service=Precast%20Homes%20%26%20Rental%20Units">Plan My Precast Project <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
-              <Button asChild variant="outline" className="border-white/70 text-white hover:bg-white hover:text-primary font-poppins font-semibold px-7 py-6 text-base"><a href="https://wa.me/27634127228" target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-5 w-5" />Discuss on WhatsApp</a></Button>
+              <Button asChild variant="outline" className="border-white/70 text-white hover:bg-white hover:text-primary font-poppins font-semibold px-7 py-6 text-base"><a href={whatsappUrl("Hi Lum Tech Building Solutions, I'd like to discuss a precast home or rental unit project.")} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-5 w-5" />Discuss on WhatsApp</a></Button>
             </div>
           </div>
         </div>

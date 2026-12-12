@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -67,7 +68,7 @@ const FAQSection = ({ compact = false }: FAQSectionProps) => (
           <Link to="/contact">Request a Project Consultation <ArrowRight className="ml-2 h-4 w-4" /></Link>
         </Button>
         <Button asChild variant="outline" className="font-poppins font-semibold border-primary/20 text-primary hover:bg-primary/5">
-          <a href="https://wa.me/27634127228" target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" />Ask us on WhatsApp</a>
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" />Ask us on WhatsApp</a>
         </Button>
       </div>
     </div>
