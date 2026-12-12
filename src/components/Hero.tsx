@@ -55,11 +55,11 @@ const Hero = () => {
                 asChild
                 size="lg"
                 variant="outline"
-                className="bg-white/10 hover:bg-white/20 border-white/60 text-white font-poppins font-semibold text-lg px-8 py-4 rounded-lg backdrop-blur-sm w-full md:w-auto"
+                className="bg-white/10 hover:bg-white/20 border-white/60 text-white font-poppins font-semibold text-base sm:text-lg px-4 sm:px-8 py-4 rounded-lg backdrop-blur-sm w-full md:w-auto min-w-0 overflow-hidden"
               >
-                <a href={whatsappUrl()} onClick={() => trackEvent("whatsapp_click")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center">
-                  <MessageCircle className="mr-2 h-5 w-5" />
-                  Discuss Your Project on WhatsApp
+                <a href={whatsappUrl()} onClick={() => trackEvent("whatsapp_click")} target="_blank" rel="noopener noreferrer" className="flex w-full min-w-0 items-center justify-center gap-2 [white-space:normal] text-center leading-tight">
+                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span>Discuss Your Project on WhatsApp</span>
                 </a>
               </Button>
             </div>
