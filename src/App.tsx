@@ -10,7 +10,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import FloatingActions from "@/components/FloatingActions";
 import CookieConsent from "@/components/CookieConsent";
 import RouteAnalytics from "@/components/RouteAnalytics";
-import Index from "./pages/Index";
+const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
 const PrecastConstruction = lazy(() => import("./pages/PrecastConstruction"));

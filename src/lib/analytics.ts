@@ -1,5 +1,3 @@
-import { supabase } from "@/integrations/supabase/client";
-
 const SESSION_KEY = "lumtech-analytics-session";
 const EVENT_NAMES = ["page_view", "quote_request", "whatsapp_click"] as const;
 type AnalyticsEventName = (typeof EVENT_NAMES)[number];
@@ -35,13 +33,17 @@ const getReferrerSource = () => {
 export const trackEvent = (eventName: AnalyticsEventName, pathname = window.location.pathname) => {
   if (!EVENT_NAMES.includes(eventName)) return;
 
-  void supabase.from("analytics_events").insert({
-    event_name: eventName,
-    session_id: getAnonymousSessionId() ?? null,
-    pathname: pathname || "/",
-    referrer_source: getReferrerSource(),
-  }).then(({ error }) => {
+  void import("@/integrations/supabase/client").then(({ supabase }) =>
+    supabase.from("analytics_events").insert({
+      event_name: eventName,
+      session_id: getAnonymousSessionId() ?? null,
+      pathname: pathname || "/",
+      referrer_source: getReferrerSource(),
+    })
+  ).then(({ error }) => {
     // Analytics must never interrupt the visitor experience.
     if (error) console.debug("Analytics event was not recorded", error.message);
+  }).catch((error: unknown) => {
+    console.debug("Analytics client was not loaded", error);
   });
 };
