@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => ({
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp}"],
       },
       manifest: {
+        id: "/",
         name: "Lum Tech Building Solutions",
         short_name: "Lum Tech",
         description: "Professional residential & commercial construction services in Pietermaritzburg, KZN.",
